@@ -50,6 +50,7 @@ La sezione `#percorso` viene dal CV (`~/Desktop/CV_Nicolo_Silvio_Giacometto.pdf`
 Descritti guardando le cartelle in `~/Sviluppo` (3 novembre 2026):
 
 - Equipe Sport: redesign Shopify di Grugliasco (tema con sezioni Liquid su misura, app con Shopify Function di sconto) (in corso)
+- Slotto: SaaS multi-tenant di prenotazioni per piccole attività (Next.js, TypeScript, Supabase, Drizzle, PWA), `slotto.eu`, cartella `~/Sviluppo/slotto`
 - Psychart: app Flutter + FastAPI + PostgreSQL per psicologi e medici, cifratura E2EE, `psychart.it`, gratis, fatta da solo
 - La Dea Ranch: sito vetrina React/Vite su GitHub Pages, centro ippico di Val della Torre (in corso)
 - itstracker: tracker serie TV e film, PWA con Firebase e TMDB (fatto con un socio, repo sotto l'org `itsurri`), `itsurri.github.io/itstracker`

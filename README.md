@@ -24,7 +24,7 @@ Impostazione da fare una volta sola: Settings → Pages → Source = GitHub Acti
 
 ## Contenuto
 
-Header con scheda dati, poi le sezioni Cosa faccio, Lavori (Equipe Sport, Psychart, La Dea Ranch, itstracker, Stars & Dungeons), Percorso (dal CV), Strumenti, Chi sono e Contatti (WhatsApp, email, telefono, GitHub).
+Header con scheda dati, poi le sezioni Cosa faccio, Lavori (Equipe Sport, Slotto, Psychart, La Dea Ranch, itstracker, Stars & Dungeons), Percorso (dal CV), Strumenti, Chi sono e Contatti (WhatsApp, email, telefono, GitHub).
 
 Versione inglese in `en/index.html` (`/portfolio/en/`). Ogni modifica ai testi va fatta in tutte e due le pagine.
 
