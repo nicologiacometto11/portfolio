@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nicolò Silvio Giacometto · Freelance developer in Turin</title>
-<meta name="description" content="Portfolio of Nicolò Silvio Giacometto, freelance developer in Turin, Italy: business websites, Shopify e-commerce, web apps and iOS and Android apps.">
+<title>Nicolò Silvio Giacometto · Web and mobile developer in Turin</title>
+<meta name="description" content="Portfolio of Nicolò Silvio Giacometto, developer in Turin, Italy: business websites, e-commerce, web apps and iOS and Android apps.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#7B1E2E">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="canonical" href="https://nicologiacometto11.github.io/portfolio/en/">
 <link rel="alternate" hreflang="it" href="https://nicologiacometto11.github.io/portfolio/">
 <link rel="alternate" hreflang="en" href="https://nicologiacometto11.github.io/portfolio/en/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:site_name" content="Nicolò Silvio Giacometto">
-<meta property="og:title" content="Nicolò Silvio Giacometto · Freelance developer in Turin">
+<meta property="og:title" content="Nicolò Silvio Giacometto · Web and mobile developer in Turin">
 <meta property="og:description" content="Business websites, e-commerce, web apps and iOS and Android apps, built to measure.">
 <meta property="og:url" content="https://nicologiacometto11.github.io/portfolio/en/">
 <meta property="og:image" content="https://nicologiacometto11.github.io/portfolio/og-image.png">
@@ -22,387 +22,404 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-style: normal;
-  font-weight: 500 800;
-  font-display: swap;
-  src: url(../fonts/bricolage-grotesque.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../fonts/jetbrains-mono.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../fonts/jetbrains-mono.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Source Sans 3';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../fonts/source-sans-3.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Source Sans 3';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(../fonts/source-sans-3.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-  /* Layout: pagina singola a sinistra, scheda dei dati a destra in alto, poi un registro dei lavori a righe. */
+  /* Tema "Oro e nero": fondo scuro con riflessi dorati, testo bianco, card bianche con icone colorate.
+     I colori sono token in :root. La variante verde salvata è in varianti/smeraldo.html. */
+  @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 500 800; font-display: swap; src: url(../fonts/bricolage-grotesque.woff2) format('woff2'); }
+  @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(../fonts/source-sans-3.woff2) format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap; src: url(../fonts/jetbrains-mono.woff2) format('woff2'); }
+
   :root {
-    color-scheme: light;
-    --bg: #F2F3F6;
-    --fg: #161922;
-    --muted: #565C6C;
-    --line: #D3D7E0;
-    --accent: #7B1E2E;
-    --chip: #E4E7EE;
-    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-    --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #13151B;
-      --fg: #ECEDF0;
-      --muted: #A0A6B4;
-      --line: #2A2E39;
-      --accent: #E57F8D;
-      --chip: #1F232C;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #13151B;
-    --fg: #ECEDF0;
-    --muted: #A0A6B4;
-    --line: #2A2E39;
-    --accent: #E57F8D;
-    --chip: #1F232C;
-    color-scheme: dark;
+    --notte: #0A0A0A;
+    --granata: #6B4E16;
+    --rame: #9A4A36;
+    --bianco: #FFFFFF;
+    --testo: #F3F1EE;
+    --tenue: #C9C6CF;
+    --riga: rgba(255,255,255,.22);
+    --card: #FFFFFF;
+    --card-testo: #15172A;
+    --card-tenue: #5B5D6B;
+    --giallo: #E8C277;
+    --petrolio: #286F6C;
+    --arancio: #C9A227;
+    --blu: #3B5BDB;
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-body: "Source Sans 3", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   }
 
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--font-body);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    padding-block: 20px 56px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; color: var(--testo);
+    background: var(--notte);
+    background-image: radial-gradient(55% 45% at 80% 10%, rgba(232,194,119,.22), transparent 60%), radial-gradient(45% 40% at 10% 90%, rgba(201,162,39,.14), transparent 60%), linear-gradient(180deg, #0A0A0A 0%, #111010 60%, #17130C 100%);
+    background-attachment: fixed;
+    overflow-x: clip;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; }
-  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
-  a:hover { color: var(--accent); }
-  .icona { display: inline-flex; align-items: center; line-height: 0; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
-  p { margin: 0; }
-  .mono { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  a { color: inherit; text-decoration: none; transition: color .3s; }
+  a:hover { color: var(--giallo); }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--giallo); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; }
+  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
 
-  .lingua { display: flex; justify-content: flex-end; gap: 4px; padding-bottom: 20px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; }
-  .lingua a, .lingua span { padding: 3px 8px; border-radius: 3px; text-decoration: none; color: var(--muted); }
-  .lingua a:hover { color: var(--accent); }
-  .lingua [aria-current] { background: var(--chip); color: var(--fg); font-weight: 500; }
+  /* Barra in alto: fissa mentre si scorre, sfondo sfocato */
+  .barra { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,.6); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.08); }
+  .nav { display: flex; align-items: center; gap: 24px; min-height: 68px; }
+  .marchio { display: flex; align-items: center; gap: 12px; }
+  .marchio .cerchio { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; flex: none;
+    font-family: var(--font-display); font-weight: 800; font-size: .95rem; letter-spacing: -0.02em; color: var(--card-testo);
+    background: linear-gradient(135deg, var(--giallo), var(--arancio)); box-shadow: 0 8px 20px -8px rgba(232,194,119,.7); transition: transform .3s; }
+  .marchio .testo { display: grid; line-height: 1.15; }
+  .marchio .nome-breve { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; letter-spacing: -0.01em; color: var(--bianco); }
+  .marchio .sotto { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--tenue); }
+  .marchio:hover { color: inherit; }
+  .marchio:hover .cerchio { transform: rotate(-8deg) scale(1.05); }
+  .nav ul { list-style: none; display: flex; gap: 4px; margin-left: auto; font-size: .95rem; }
+  .nav ul a { display: block; padding: 8px 14px; border-radius: 999px; color: var(--tenue); transition: color .2s, background .2s; }
+  .nav ul a:hover { color: var(--bianco); background: rgba(255,255,255,.08); }
+  .nav .destra { display: flex; align-items: center; gap: 12px; }
+  .lingua { display: flex; font-family: var(--font-mono); font-size: .72rem; border: 1px solid var(--riga); border-radius: 999px; padding: 3px; }
+  .lingua a, .lingua span { padding: 4px 9px; border-radius: 999px; }
+  .lingua [aria-current] { background: var(--bianco); color: var(--card-testo); }
+  .nav .btn { padding: 9px 18px; font-size: .95rem; }
 
   /* Hero */
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 290px); gap: 40px 64px; padding-bottom: 56px; }
-  .hero h1 { font-size: clamp(2.6rem, 7.2vw, 4.7rem); line-height: 1; font-weight: 700; letter-spacing: -0.03em; margin-top: 14px; }
-  .lead { margin-top: 24px; max-width: 34em; font-size: 1.25rem; line-height: 1.5; }
-  .actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
-  .btn { display: inline-block; background: var(--accent); color: var(--bg); text-decoration: none; padding: 11px 20px; border-radius: 4px; font-weight: 600; }
-  .btn:hover { color: var(--bg); filter: brightness(1.12); }
-  .lato { align-self: end; display: grid; gap: 20px; }
-  .foto { width: 132px; height: 132px; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent); display: block; }
-  .scheda { margin: 0; display: grid; gap: 0; border-top: 2px solid var(--accent); }
-  .scheda div { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .scheda dt { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .scheda dd { margin: 0; font-weight: 600; }
+  .hero { min-height: calc(88vh - 68px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: 40px 64px; padding-block: 24px 64px; }
+  .hero-testo { display: grid; gap: 18px; justify-items: start; }
+  .hero h1 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); font-weight: 700; letter-spacing: -0.035em; line-height: .98; }
+  .ruolo { font-family: var(--font-mono); font-size: clamp(.72rem, 2.4vw, .95rem); letter-spacing: .12em; text-transform: uppercase; color: var(--tenue); max-width: 100%; text-wrap: balance; }
+  .ruolo span { display: inline-block; animation: compari .9s ease .2s both; }
+  @keyframes compari { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .hero .lead { color: var(--tenue); font-size: 1.15rem; max-width: 30em; }
+  /* Ritratto con forma colorata dietro */
+  .ritratto { position: relative; justify-self: center; width: 290px; aspect-ratio: 1; display: grid; place-items: center; }
+  .ritratto::before { content: ""; position: absolute; inset: 6%; border-radius: 0 50% 50% 50%; background: linear-gradient(135deg, var(--giallo), var(--arancio)); transform: rotate(-8deg) translate(14px, 10px); }
+  .ritratto img { position: relative; width: 82%; aspect-ratio: 1; object-fit: cover; border-radius: 0 50% 50% 50%; box-shadow: 0 24px 60px -12px rgba(0,0,0,.6); }
+  .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; font-weight: 600; background: var(--bianco); color: var(--card-testo); transition: transform .2s, background .2s; }
+  .btn:hover { color: var(--card-testo); transform: translateY(-2px); background: var(--giallo); }
+  .btn.vuoto { background: transparent; color: var(--bianco); border: 1px solid var(--bianco); }
+  .btn.vuoto:hover { background: rgba(255,255,255,.1); color: var(--bianco); }
+  .btn svg { width: 20px; height: 20px; }
+
+  /* Icone dei contatti (fascia in alto e sezione Contatti): grandi, piene, nei colori dei servizi */
+  .fascia { background: rgba(0,0,0,.45); border-block: 1px solid rgba(255,255,255,.1); }
+  .social { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px 40px; padding-block: 26px; }
+  .fascia .titolo { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--bianco); }
+  .social a { display: inline-flex; align-items: center; gap: 12px; font-size: 1.05rem; font-weight: 600; color: var(--bianco); }
+  .social .ico { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: 0 10px 26px -8px var(--ombra, rgba(0,0,0,.6)); transition: transform .25s, box-shadow .25s; }
+  .social svg { width: 26px; height: 26px; fill: currentColor; }
+  .social a.wa .ico { background: #25D366; --ombra: rgba(37,211,102,.7); }
+  .social a.wa svg { width: 30px; height: 30px; }
+  .social a.em .ico { background: var(--bianco); --ombra: rgba(234,67,53,.6); }
+  .social svg.gmail { width: 28px; height: 22px; }
+  .social a.gh .ico { background: var(--bianco); color: #111; --ombra: rgba(255,255,255,.45); }
+  /* Come l'app Telefono di iPhone: quadrato arrotondato verde sfumato con la cornetta bianca */
+  .social a.tel .ico { background: linear-gradient(180deg, #5DF777 0%, #0BBD2A 100%); border-radius: 23%; --ombra: rgba(11,189,42,.65); }
+  .social a.tel svg { width: 30px; height: 30px; }
+  .social a.li .ico { background: #0A66C2; --ombra: rgba(10,102,194,.75); }
+  .social a:hover { color: var(--bianco); }
+  .social a:hover .ico { transform: translateY(-4px) scale(1.06); box-shadow: 0 16px 34px -8px var(--ombra); }
+
+  .contatti .social { background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.12); border-radius: 28px; padding: 26px 28px; max-width: 980px; margin-inline: auto; }
+  .contatti .social a { flex-direction: column; gap: 10px; font-size: .95rem; }
 
   /* Sezioni */
-  section { border-top: 1px solid var(--line); padding-block: 40px; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px 40px; }
-  section > h2 { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: var(--accent); }
-  .body { min-width: 0; }
+  .sez { padding-block: 72px; border-bottom: 1px solid var(--riga); }
+  .due { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 64px; align-items: center; }
+  .etichetta { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--giallo); }
+  .sez h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); font-weight: 700; letter-spacing: -0.02em; margin: 10px 0 18px; }
+  .sez p.intro { color: var(--tenue); max-width: 34em; }
+  .sez p.intro + p.intro { margin-top: 12px; }
 
-  /* Servizi */
-  .servizi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
-  .servizi h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
-  .servizi p { color: var(--muted); }
+  /* Chi sono: numeri */
+  .numeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+  .numeri div { border-top: 2px solid var(--giallo); padding-top: 10px; }
+  .numeri strong { font-family: var(--font-display); font-size: 2rem; display: block; line-height: 1; }
+  .numeri span { font-size: .9rem; color: var(--tenue); }
+  .chi, .testa-lavori { max-width: 46em; }
+  .testa-lavori h2, .sez h2.colorato, .contatti h2.colorato { color: var(--giallo); }
+  .foto-grande { width: 100%; max-width: 360px; aspect-ratio: 1; object-fit: cover; justify-self: center; border-radius: 0 50% 50% 50%; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); }
 
-  /* Registro dei lavori */
-  .lavoro { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 32px; padding-block: 24px; border-bottom: 1px solid var(--line); }
-  .lavoro:first-child { padding-top: 0; }
-  .lavoro:last-child { border-bottom: 0; padding-bottom: 0; }
-  .lavoro .meta { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-  .lavoro h3 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; color: var(--accent); }
-  .lavoro h3 a:hover { filter: brightness(1.25); }
-  .lavoro p { margin-top: 6px; color: var(--muted); max-width: 40em; }
-  .lavoro .desc { margin-top: 6px; max-width: 40em; color: var(--muted); }
-  .lavoro .desc p { margin: 0; }
-  .lavoro .desc details p { margin-top: 6px; }
-  .lavoro .desc summary { margin-top: 6px; cursor: pointer; width: fit-content; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-  .lavoro .desc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .tags { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .tags li { font-family: var(--font-mono); font-size: 0.75rem; background: var(--chip); padding: 3px 9px; border-radius: 3px; }
+  /* Card bianche */
+  .pila { display: grid; gap: 16px; }
+  .card { background: var(--card); color: var(--card-testo); border-radius: 22px; padding: 16px 20px 16px 16px; display: flex; align-items: center; gap: 16px; box-shadow: 0 12px 30px -12px rgba(0,0,0,.45); transition: transform .25s; }
+  .card:hover { transform: translateX(6px); }
+  .tessera { flex: none; width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; color: #fff; }
+  .tessera svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { font-size: 1.2rem; font-weight: 700; }
+  .card p { font-size: .95rem; color: var(--card-tenue); line-height: 1.4; margin-top: 2px; }
+  .g { background: var(--giallo); color: var(--card-testo); } .p { background: var(--petrolio); } .a { background: var(--arancio); } .r { background: var(--granata); } .b { background: var(--blu); } .n { background: var(--notte); }
 
-  /* Stack */
-  .stack { display: grid; gap: 0; margin: 0; }
-  .stack div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px 24px; padding-block: 14px; border-bottom: 1px solid var(--line); }
-  .stack div:first-child { padding-top: 0; }
-  .stack div:last-child { border-bottom: 0; padding-bottom: 0; }
-  .stack dt { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
-  .stack dd { margin: 0; }
-  .stack .tags { margin: 0; }
+  /* Progetti: card che si aprono */
+  .progetti { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  details.proj { background: var(--card); color: var(--card-testo); border-radius: 22px; box-shadow: 0 12px 30px -12px rgba(0,0,0,.45); overflow: hidden; transition: transform .25s; }
+  details.proj:hover { transform: translateY(-3px); }
+  details.proj summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 16px 20px 16px 16px; }
+  details.proj summary::-webkit-details-marker { display: none; }
+  .tessera.logo { background: #F1F2F6; overflow: hidden; }
+  .tessera.logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tessera.logo.pad img { object-fit: contain; padding: 7px; }
+  .tessera.logo.nero { background: #000; }
+  details.proj summary .tessera { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; }
+  details.proj summary h3 { font-size: 1.3rem; font-weight: 700; }
+  details.proj summary .tipo { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--card-tenue); }
+  details.proj summary .piu { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #D9DAE2; display: grid; place-items: center; font-size: 1.3rem; line-height: 1; transition: transform .3s, background .3s; flex: none; }
+  details.proj[open] summary .piu { transform: rotate(45deg); background: var(--card-testo); color: #fff; border-color: var(--card-testo); }
+  .proj .corpo { padding: 0 22px 22px; color: var(--card-tenue); font-size: .98rem; }
+  .proj .corpo p + p { margin-top: 8px; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tags li { font-family: var(--font-mono); font-size: .75rem; background: #EEEEF3; color: var(--card-testo); padding: 4px 10px; border-radius: 999px; }
+  .proj .vai { display: inline-flex; margin-top: 16px; font-weight: 600; color: var(--card-testo); border-bottom: 2px solid var(--arancio); }
+  .proj .vai:hover { color: var(--arancio); }
 
-  .percorso .sub { color: var(--muted); display: inline-block; margin-top: 4px; max-width: 40em; }
-  .percorso dd + dd { margin-top: 6px; }
+  /* Strumenti e percorso */
+  .chip { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip li { border: 1px solid var(--riga); border-radius: 999px; padding: 6px 14px; font-size: .95rem; transition: background .2s, color .2s, border-color .2s; }
+  .chip li:hover { background: var(--bianco); color: var(--card-testo); border-color: var(--bianco); }
+  .gruppo + .gruppo { margin-top: 22px; }
+  .gruppo h3 { font-family: var(--font-mono); font-weight: 500; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--tenue); margin-bottom: 10px; }
+  .tempo { list-style: none; border-left: 2px solid var(--giallo); padding-left: 24px; display: grid; gap: 22px; }
+  .tempo li { position: relative; }
+  .tempo li::before { content: ""; position: absolute; left: -32px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--giallo); box-shadow: 0 0 0 4px rgba(232,194,119,.25); }
+  .tempo .quando { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--tenue); }
+  .tempo strong { display: block; font-family: var(--font-display); font-size: 1.15rem; }
+  .tempo span.dove { color: var(--tenue); }
 
-  .chisono p + p { margin-top: 14px; }
-  .chisono { max-width: 38em; }
+  /* Contatti */
+  .contatti { text-align: center; padding-block: 88px; }
+  .contatti h2 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 700; letter-spacing: -0.03em; }
+  .contatti p { color: var(--tenue); margin: 14px auto 28px; max-width: 32em; }
 
-  footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
-  @media (max-width: 760px) {
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    section { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 32px; }
-    .servizi { grid-template-columns: minmax(0, 1fr); }
+  /* Comparsa allo scorrimento (solo con JavaScript attivo) */
+  .js .sale { opacity: 0; transform: translateY(36px); transition: opacity .8s ease, transform .8s ease; }
+  .js .sale.vista { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr); text-align: center; min-height: 0; padding-block: 24px 56px; }
+    .hero-testo { justify-items: center; }
+    .hero .lead { margin-inline: auto; }
+    .hero .cta { justify-content: center; }
+    .ritratto { width: 240px; margin-top: 8px; }
+    .nav ul { display: none; }
+    .nav .destra { margin-left: auto; }
+    .due, .progetti { grid-template-columns: minmax(0, 1fr); }
+    .sez { text-align: center; padding-block: 56px; }
+    .sez p.intro { margin-inline: auto; }
+    .numeri { text-align: left; }
+    .pila .card, details.proj summary { text-align: left; }
+    .chip { justify-content: center; }
+    .tempo { text-align: left; max-width: 30em; margin-inline: auto; }
+    .fascia .lab { display: none; }
+    .fascia .social { gap: 14px 18px; }
+    .contatti .social { gap: 20px 24px; padding: 22px 16px; }
+    .chi, .testa-lavori { margin-inline: auto; }
   }
   @media (max-width: 560px) {
-    .lavoro { grid-template-columns: minmax(0, 1fr); }
-    /* Da telefono: prima il nome, poi il tipo (Web app, ecc.), poi descrizione e tag */
-    .lavoro > div:last-child { display: contents; }
-    .lavoro h3 { order: 1; }
-    .lavoro .meta { order: 2; margin-top: 2px; }
-    .lavoro .desc { order: 3; margin-top: 4px; }
-    .lavoro .tags { order: 4; }
-    .lavoro .meta { flex-direction: row; align-items: center; gap: 14px; }
-    .stack div { grid-template-columns: minmax(0, 1fr); }
-    .stack dt { padding-top: 0; }
+    .marchio .testo { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  @media (max-width: 420px) {
+    .numeri strong { font-size: 1.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, .js .sale { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+  }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+
+<div class="barra">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="marchio" href="#"><span class="cerchio">NG</span><span class="testo"><span class="nome-breve">Nicolò Silvio Giacometto</span><span class="sotto">Web and mobile developer</span></span></a>
+    <ul>
+      <li><a href="#chi-sono">About</a></li>
+      <li><a href="#servizi">What I do</a></li>
+      <li><a href="#lavori">Projects</a></li>
+      <li><a href="#percorso">Background</a></li>
+    </ul>
+    <div class="destra">
+      <div class="lingua"><a href="../" hreflang="it" lang="it">IT</a><span aria-current="page">EN</span></div>
+      <a class="btn" href="#contatti">Contact me</a>
+    </div>
+  </nav>
+</div>
+
 <div class="wrap">
-  <nav class="lingua" aria-label="Language"><a href="../" hreflang="it" lang="it" aria-label="Italiano">IT</a><span aria-current="page">EN</span></nav>
+
   <header class="hero">
-    <div>
-      <p class="mono">Freelance developer · Turin, Italy</p>
-      <h1>Nicolò Silvio Giacometto</h1>
-      <p class="lead">I build business websites, online stores, web apps and iOS and Android apps for local businesses and professionals. I study Computer Science at the University of Turin and work as a developer.</p>
-      <div class="actions">
-        <a class="btn" href="#lavori">See my work</a>
-        <a href="https://github.com/nicologiacometto11" target="_blank" rel="noopener">GitHub</a>
-        <a class="icona" href="https://www.linkedin.com/in/nicol%C3%B2-silvio-giacometto-389317187/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    <div class="hero-testo">
+      <p class="ruolo"><span>Web and mobile developer · Turin, Italy</span></p>
+      <h1>Nicolò Silvio<br>Giacometto</h1>
+      <p class="lead">Business websites, online stores, web apps and iOS and Android apps, built for local businesses and professionals.</p>
+      <div class="cta">
+        <a class="btn" href="#lavori">See my projects</a>
+        <a class="btn vuoto" href="#contatti">Get in touch</a>
       </div>
     </div>
-    <div class="lato">
-    <img class="foto" src="../foto.webp" width="250" height="250" alt="Nicolò Silvio Giacometto">
-    <dl class="scheda">
-      <div><dt>Based in</dt><dd>Collegno (Turin)</dd></div>
-      <div><dt>Local clients</dt><dd>Collegno, Grugliasco, Val della Torre</dd></div>
-      <div><dt>Education</dt><dd>Computer Science, University of Turin</dd></div>
-      <div><dt>Availability</dt><dd>New projects, remote too</dd></div>
-    </dl>
+    <div class="ritratto" aria-hidden="false">
+      <img src="../foto.webp" width="250" height="250" alt="Nicolò Silvio Giacometto">
     </div>
   </header>
-
-  <section id="servizi">
-    <h2>What I do</h2>
-    <div class="body servizi">
-      <div>
-        <h3>Business websites</h3>
-        <p>For businesses that want to be found online. Clear, fast pages that read well on a phone.</p>
-      </div>
-      <div>
-        <h3>E-commerce</h3>
-        <p>Store redesign, product catalogue, shipping and integration with couriers and marketplaces.</p>
-      </div>
-      <div>
-        <h3>Custom web apps</h3>
-        <p>Management tools for professionals, built with React and an SQL database.</p>
-      </div>
-      <div>
-        <h3>iOS and Android apps</h3>
-        <p>Mobile apps built with Flutter, with a server and database, published on the App Store and Google Play.</p>
-      </div>
-      <div>
-        <h3>Improving existing code</h3>
-        <p>Fixes, refactoring and new features on existing projects.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="lavori">
-    <h2>Work</h2>
-    <div class="body">
-      <article class="lavoro">
-        <div class="meta">
-          <span class="mono">E-commerce</span>
-        </div>
-        <div>
-          <h3><a href="https://equipesport.it" target="_blank" rel="noopener">Equipe Sport</a></h3>
-          <div class="desc">
-            <p>Redesign of the Shopify store of a sporting goods shop in Grugliasco. I also manage the online inventory.</p>
-            <details><summary>Read more</summary><p>Custom theme with bespoke sections (hero, categories, personalisation banner, product page with DTF print ordering) and a Shopify app with a discount function for pricing. Shipping with MBE alongside BRT, stock and catalogue kept up to date.</p></details>
-          </div>
-          <ul class="tags"><li>Shopify</li><li>Liquid</li><li>Shopify Functions</li></ul>
-        </div>
-      </article>
-
-      <article class="lavoro">
-        <div class="meta">
-          <span class="mono">SaaS · PWA</span>
-        </div>
-        <div>
-          <h3><a href="https://slotto.eu" target="_blank" rel="noopener">Slotto</a></h3>
-          <div class="desc">
-            <p>Online booking platform for businesses such as riding centres, hairdressers, personal trainers and sports clubs. Customers book from a link, with no sign-up, and the business sees everything in its calendar.</p>
-            <details><summary>Read more</summary><p>Each business sets up its own services, opening hours, staff and equipment. It has group lessons, manual bookings, automatic or manual confirmation, cancellation and rescheduling from the customer's link, confirmation and reminder emails. The database prevents double bookings. The calendar installs on the phone as an app and there is a demo you can try without an account.</p></details>
-          </div>
-          <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Supabase</li><li>Drizzle</li></ul>
-        </div>
-      </article>
-
-      <article class="lavoro">
-        <div class="meta">
-          <span class="mono">Mobile app</span>
-        </div>
-        <div>
-          <h3><a href="https://psychart.it" target="_blank" rel="noopener">Psychart</a></h3>
-          <div class="desc">
-            <p>Free app for psychologists and doctors, built on my own. It handles patients, calendar, payments, PDF reports and a section for student patients.</p>
-            <details><summary>Read more</summary><p>Doctors also get medical reports, prescriptions and certificates. Clinical data is encrypted on the device before it reaches the server, and the app also works offline. I built the product website too, with privacy policy and DPIA.</p></details>
-          </div>
-          <ul class="tags"><li>Flutter</li><li>FastAPI</li><li>PostgreSQL</li></ul>
-        </div>
-      </article>
-
-      <article class="lavoro">
-        <div class="meta">
-          <span class="mono">Business website</span>
-        </div>
-        <div>
-          <h3><a href="https://nicologiacometto11.github.io/la-dea-ranch/" target="_blank" rel="noopener">La Dea Ranch</a></h3>
-          <div class="desc">
-            <p>Website for a horse riding centre and farm in Val della Torre: activities, Winter Camp, contacts, social links and real photos of the ranch. Designed for visitors coming from Instagram on their phone.</p>
-            <details><summary>Read more</summary><p>Published with GitHub Pages. A later phase will handle contact requests and bookings.</p></details>
-          </div>
-          <ul class="tags"><li>React</li><li>Vite</li><li>GitHub Pages</li></ul>
-        </div>
-      </article>
-
-      <article class="lavoro">
-        <div class="meta">
-          <span class="mono">Web app · PWA</span>
-        </div>
-        <div>
-          <h3><a href="https://itsurri.github.io/itstracker/" target="_blank" rel="noopener">itstracker</a></h3>
-          <div class="desc">
-            <p>TV series and film tracker that installs as an app: library with per-episode progress, upcoming episodes, stats and a yearly recap. Built together with a partner.</p>
-            <details><summary>Read more</summary><p>With Google sign-in you get sync across devices, comments, public profiles, friends, chat and notifications. Data from TMDB.</p></details>
-          </div>
-          <ul class="tags"><li>JavaScript</li><li>Firebase</li><li>Firestore</li><li>TMDB</li></ul>
-        </div>
-      </article>
-
-      <article class="lavoro">
-        <div class="meta">
-          <span class="mono">Web app · PWA</span>
-        </div>
-        <div>
-          <h3><a href="https://nicologiacometto11.github.io/stars-and-dungeons/" target="_blank" rel="noopener">Stars &amp; Dungeons</a></h3>
-          <div class="desc">
-            <p>Companion app for a tabletop role-playing game.</p>
-            <details><summary>Read more</summary><p>Each player has an account and a character sheet that lasts over time: stats calculated from the rules, shop, inventory, bestiary and crafting. The Game Master has a dedicated view with a shared game table in real time.</p></details>
-          </div>
-          <ul class="tags"><li>React</li><li>Vite</li><li>Supabase</li></ul>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="stack">
-    <h2>Tools</h2>
-    <dl class="body stack">
-      <div>
-        <dt>Languages</dt>
-        <dd><ul class="tags"><li>Java</li><li>C / C++</li><li>Assembly</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>Dart</li><li>SQL</li><li>HTML / CSS</li><li>Liquid</li></ul></dd>
-      </div>
-      <div>
-        <dt>Web</dt>
-        <dd><ul class="tags"><li>React</li><li>Next.js</li><li>Vite</li><li>Tailwind CSS</li><li>Flutter</li><li>FastAPI</li><li>Shopify</li><li>PostgreSQL</li><li>Supabase</li><li>Firebase</li></ul></dd>
-      </div>
-      <div>
-        <dt>Workflow</dt>
-        <dd><ul class="tags"><li>Git</li><li>GitHub</li><li>GitHub Actions</li><li>Bash / Zsh</li><li>Linux</li><li>Docker</li><li>Claude Code</li></ul></dd>
-      </div>
-    </dl>
-  </section>
-
-  <section id="percorso">
-    <h2>Background</h2>
-    <dl class="body stack percorso">
-      <div>
-        <dt>Since 10/2024</dt>
-        <dd><strong>Bachelor's degree in Computer Science</strong>, University of Turin</dd>
-      </div>
-      <div>
-        <dt>2025 – 2026</dt>
-        <dd><strong>GNU/Linux Basics course</strong>, NetStudent and WEEE Open (11/2025 – 03/2026)<br><strong>Challenge For Skill</strong>, University of Turin (09/2025 – 10/2025)</dd>
-      </div>
-      <div>
-        <dt>2018 – 2023</dt>
-        <dd><strong>Technical high school diploma in Electronics</strong>, ITI Ettore Majorana, Grugliasco. Final grade 82/100</dd>
-      </div>
-      <div>
-        <dt>Languages</dt>
-        <dd>Italian, native. English B2, Cambridge PET certificate</dd>
-      </div>
-    </dl>
-  </section>
-
-  <section id="chi-sono">
-    <h2>About me</h2>
-    <div class="body chisono">
-      <p>I'm in my final year of Computer Science at the University of Turin and work part-time as a developer. I run freelance projects for shops, local businesses and professionals.</p>
-      <p>I use Claude Code, the only AI tool I work with, to handle several projects at once and get help, since I work on my own.</p>
-    </div>
-  </section>
-
-  <section id="contatti">
-    <h2>Contact</h2>
-    <div class="body">
-      <p>Have a project or a website to redo? I'm available for new work in and around Turin, or remotely.</p>
-      <p style="margin-top:16px"><a class="btn" href="https://wa.me/393792668315?text=Hi%20Nicol%C3%B2%2C%20I%27m%20writing%20from%20your%20website" target="_blank" rel="noopener">Message me on WhatsApp</a></p>
-      <p style="margin-top:16px"><a href="mailto:giacometto.nicolo@gmail.com">giacometto.nicolo@gmail.com</a></p>
-      <p style="margin-top:4px"><a href="tel:+393792668315">+39 379 266 8315</a></p>
-      <p style="margin-top:4px"><a href="https://github.com/nicologiacometto11" target="_blank" rel="noopener">github.com/nicologiacometto11</a></p>
-      <p style="margin-top:10px"><a class="icona" href="https://www.linkedin.com/in/nicol%C3%B2-silvio-giacometto-389317187/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></p>
-    </div>
-  </section>
-
-  <footer>
-    <span class="mono">Nicolò Silvio Giacometto</span>
-    <span class="mono">Collegno, Turin · 2026</span>
-  </footer>
 </div>
+
+<div class="fascia">
+  <div class="wrap social">
+    <a class="wa" href="https://wa.me/393792668315?text=Hi%20Nicol%C3%B2%2C%20I%27m%20writing%20from%20your%20website" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span><span class="lab">WhatsApp</span></a>
+    <a class="tel" href="tel:+393792668315" aria-label="Phone"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span class="lab">Phone</span></a>
+    <a class="em" href="mailto:giacometto.nicolo@gmail.com" aria-label="Email"><span class="ico"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></span><span class="lab">Email</span></a>
+    <a class="gh" href="https://github.com/nicologiacometto11" target="_blank" rel="noopener" aria-label="GitHub"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></span><span class="lab">GitHub</span></a>
+    <a class="li" href="https://www.linkedin.com/in/nicol%C3%B2-silvio-giacometto-389317187/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zm1.8 13.1H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></span><span class="lab">LinkedIn</span></a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="sez" id="chi-sono">
+    <div class="sale chi">
+      <h2 class="colorato">About me</h2>
+      <p class="intro">I'm in my final year of Computer Science at the University of Turin and work part-time as a developer. I run freelance projects for shops, local businesses and professionals.</p>
+      <p class="intro">I use Claude Code, the only AI tool I work with, to handle several projects at once and get help, since I work on my own.</p>
+      <div class="numeri">
+        <div><strong>6</strong><span>projects online</span></div>
+        <div><strong>TO</strong><span>based in Collegno</span></div>
+        <div><strong>B2</strong><span>English</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sez due" id="servizi">
+    <div class="sale">
+      <h2 class="colorato">What I do</h2>
+      <p class="intro">I build business websites, online stores, web apps and iOS and Android apps for local businesses and professionals. Based in Collegno, with clients in Collegno, Grugliasco and Val della Torre, and remotely too.</p>
+    </div>
+    <div class="pila">
+      <div class="card sale"><span class="tessera g"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><h3>Business websites</h3><p>Clear, fast pages that read well on a phone.</p></div></div>
+      <div class="card sale"><span class="tessera p"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></span><div><h3>E-commerce</h3><p>Redesign, catalogue, shipping, couriers and marketplaces.</p></div></div>
+      <div class="card sale"><span class="tessera a"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><div><h3>Custom web apps</h3><p>Management tools for professionals.</p></div></div>
+      <div class="card sale"><span class="tessera r"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><h3>iOS and Android apps</h3><p>Built with Flutter, with a server and database.</p></div></div>
+      <div class="card sale"><span class="tessera n"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.3L3 18l3 3 6.4-6.3a4 4 0 0 0 5.3-5.4l-2.6 2.6-2.3-.7-.7-2.3z"/></svg></span><div><h3>Existing code</h3><p>Fixes, refactoring and new features.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sez" id="lavori">
+    <div class="sale testa-lavori">
+      <h2>Projects</h2>
+      <p class="intro">Tap a project to read the details.</p>
+    </div>
+    <div class="progetti" style="margin-top:32px">
+
+      <details class="proj sale">
+        <summary><span class="tessera logo pad nero"><img src="../loghi/equipe.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Equipe Sport</h3><span class="tipo">E-commerce</span></div><span class="piu" aria-hidden="true">+</span></summary>
+        <div class="corpo">
+          <p>Redesign of the Shopify store of a sporting goods shop in Grugliasco. I also manage the online inventory.</p>
+          <p>Custom theme with bespoke sections (hero, categories, personalisation banner, product page with DTF print ordering) and a Shopify app with a discount function for pricing. Shipping with MBE alongside BRT, stock and catalogue kept up to date.</p>
+          <ul class="tags"><li>Shopify</li><li>Liquid</li><li>Shopify Functions</li></ul>
+          <a class="vai" href="https://equipesport.it" target="_blank" rel="noopener">Visit the site ↗</a>
+        </div>
+      </details>
+
+      <details class="proj sale">
+        <summary><span class="tessera logo pad"><img src="../loghi/slotto.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Slotto</h3><span class="tipo">SaaS · PWA</span></div><span class="piu" aria-hidden="true">+</span></summary>
+        <div class="corpo">
+          <p>Online booking platform for businesses such as riding centres, hairdressers, personal trainers and sports clubs. Customers book from a link, with no sign-up, and the business sees everything in its calendar.</p>
+          <p>Each business sets up its own services, opening hours, staff and equipment. It has group lessons, manual bookings, automatic or manual confirmation, cancellation and rescheduling from the customer's link, confirmation and reminder emails. The database prevents double bookings. The calendar installs on the phone as an app and there is a demo you can try without an account.</p>
+          <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Supabase</li><li>Drizzle</li></ul>
+          <a class="vai" href="https://slotto.eu" target="_blank" rel="noopener">Visit the site ↗</a>
+        </div>
+      </details>
+
+      <details class="proj sale">
+        <summary><span class="tessera logo"><img src="../loghi/psychart.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Psychart</h3><span class="tipo">Mobile app</span></div><span class="piu" aria-hidden="true">+</span></summary>
+        <div class="corpo">
+          <p>Free app for psychologists and doctors, built on my own. It handles patients, calendar, payments, PDF reports and a section for student patients.</p>
+          <p>Doctors also get medical reports, prescriptions and certificates. Clinical data is encrypted on the device before it reaches the server, and the app also works offline. I built the product website too, with privacy policy and DPIA.</p>
+          <ul class="tags"><li>Flutter</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+          <a class="vai" href="https://psychart.it" target="_blank" rel="noopener">Visit the site ↗</a>
+        </div>
+      </details>
+
+      <details class="proj sale">
+        <summary><span class="tessera logo"><img src="../loghi/ranch.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>La Dea Ranch</h3><span class="tipo">Business website</span></div><span class="piu" aria-hidden="true">+</span></summary>
+        <div class="corpo">
+          <p>Website for a horse riding centre and farm in Val della Torre: activities, Winter Camp, contacts, social links and real photos of the ranch. Designed for visitors coming from Instagram on their phone.</p>
+          <p>Published with GitHub Pages. A later phase will handle contact requests and bookings.</p>
+          <ul class="tags"><li>React</li><li>Vite</li><li>GitHub Pages</li></ul>
+          <a class="vai" href="https://nicologiacometto11.github.io/la-dea-ranch/" target="_blank" rel="noopener">Visit the site ↗</a>
+        </div>
+      </details>
+
+      <details class="proj sale">
+        <summary><span class="tessera logo"><img src="../loghi/itstracker.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>itstracker</h3><span class="tipo">Web app · PWA</span></div><span class="piu" aria-hidden="true">+</span></summary>
+        <div class="corpo">
+          <p>TV series and film tracker that installs as an app: library with per-episode progress, upcoming episodes, stats and a yearly recap. Built together with a partner.</p>
+          <p>With Google sign-in you get sync across devices, comments, public profiles, friends, chat and notifications. Data from TMDB.</p>
+          <ul class="tags"><li>JavaScript</li><li>Firebase</li><li>Firestore</li><li>TMDB</li></ul>
+          <a class="vai" href="https://itsurri.github.io/itstracker/" target="_blank" rel="noopener">Visit the site ↗</a>
+        </div>
+      </details>
+
+      <details class="proj sale">
+        <summary><span class="tessera logo"><img src="../loghi/stars.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Stars &amp; Dungeons</h3><span class="tipo">Web app · PWA</span></div><span class="piu" aria-hidden="true">+</span></summary>
+        <div class="corpo">
+          <p>Companion app for a tabletop role-playing game.</p>
+          <p>Each player has an account and a character sheet that lasts over time: stats calculated from the rules, shop, inventory, bestiary and crafting. The Game Master has a dedicated view with a shared game table in real time.</p>
+          <ul class="tags"><li>React</li><li>Vite</li><li>Supabase</li></ul>
+          <a class="vai" href="https://nicologiacometto11.github.io/stars-and-dungeons/" target="_blank" rel="noopener">Visit the site ↗</a>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="sez due" id="percorso" style="align-items:start">
+    <div class="sale">
+      <h2 class="colorato">Education</h2>
+      <ul class="tempo" style="margin-top:28px">
+        <li><span class="quando">Since 10/2024</span><strong>Bachelor's degree in Computer Science</strong><span class="dove">University of Turin</span></li>
+        <li><span class="quando">11/2025 – 03/2026</span><strong>GNU/Linux Basics course</strong><span class="dove">NetStudent and WEEE Open</span></li>
+        <li><span class="quando">09/2025 – 10/2025</span><strong>Challenge For Skill</strong><span class="dove">University of Turin</span></li>
+        <li><span class="quando">2018 – 2023</span><strong>Technical high school diploma in Electronics</strong><span class="dove">ITI Ettore Majorana, Grugliasco. Final grade 82/100</span></li>
+        <li><span class="quando">Languages</span><strong>Italian native, English B2</strong><span class="dove">Cambridge PET certificate</span></li>
+      </ul>
+    </div>
+    <div class="sale">
+      <h2 class="colorato">Tools</h2>
+      <div class="gruppo" style="margin-top:28px"><h3>Languages</h3><ul class="chip"><li>Java</li><li>C / C++</li><li>Assembly</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>Dart</li><li>SQL</li><li>HTML / CSS</li><li>Liquid</li></ul></div>
+      <div class="gruppo"><h3>Web and mobile</h3><ul class="chip"><li>React</li><li>Next.js</li><li>Vite</li><li>Tailwind CSS</li><li>Flutter</li><li>FastAPI</li><li>Shopify</li><li>PostgreSQL</li><li>Supabase</li><li>Firebase</li></ul></div>
+      <div class="gruppo"><h3>Workflow</h3><ul class="chip"><li>Git</li><li>GitHub</li><li>GitHub Actions</li><li>Bash / Zsh</li><li>Linux</li><li>Docker</li><li>Claude Code</li></ul></div>
+    </div>
+  </section>
+
+  <section class="contatti" id="contatti">
+    <div class="sale">
+      <h2 class="colorato">Contact</h2>
+      <p>Have a project or a website to redo? I'm available for new work in and around Turin, or remotely.</p>
+      <div class="social">
+        <a class="wa" href="https://wa.me/393792668315?text=Hi%20Nicol%C3%B2%2C%20I%27m%20writing%20from%20your%20website" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span><span class="lab-c">WhatsApp</span></a>
+        <a class="tel" href="tel:+393792668315" aria-label="Phone"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span class="lab-c">+39 379 266 8315</span></a>
+        <a class="em" href="mailto:giacometto.nicolo@gmail.com" aria-label="Email"><span class="ico"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></span><span class="lab-c">Email</span></a>
+        <a class="gh" href="https://github.com/nicologiacometto11" target="_blank" rel="noopener" aria-label="GitHub"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></span><span class="lab-c">GitHub</span></a>
+        <a class="li" href="https://www.linkedin.com/in/nicol%C3%B2-silvio-giacometto-389317187/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zm1.8 13.1H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></span><span class="lab-c">LinkedIn</span></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // Reveal elements as they scroll into view
+  (function () {
+    var el = document.querySelectorAll('.sale');
+    if (!('IntersectionObserver' in window)) { el.forEach(function (e) { e.classList.add('vista'); }); return; }
+    var io = new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) { if (v.isIntersecting) { v.target.classList.add('vista'); io.unobserve(v.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    el.forEach(function (e) { io.observe(e); });
+  })();
+</script>
 </body>
 </html>

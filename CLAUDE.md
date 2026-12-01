@@ -6,17 +6,17 @@ Nota: il `CLAUDE.md` nella cartella superiore (`~/Sviluppo`) riguarda Stars & Du
 
 ## Stato attuale
 
-Prima versione completa, pagina singola. Repo: `github.com/nicologiacometto11/portfolio` (SSH, branch `main`). Git si usa con Fork.
+Seconda versione, tema "Oro e nero" (dicembre 2026), pagina singola in italiano e inglese. La prima versione (chiara, registro a righe) è stata tolta. Repo: `github.com/nicologiacometto11/portfolio` (SSH, branch `main`). Git si usa con Fork.
 
 ## Stack e comandi
 
-Sito statico: un solo file `index.html` con HTML e CSS dentro, nessun JavaScript, nessuna build, nessuna dipendenza. Font in locale nella cartella `fonts/` (Bricolage Grotesque, Source Sans 3, JetBrains Mono, solo subset latin, woff2), niente richieste a Google.
+Sito statico: un solo file `index.html` con HTML e CSS dentro, nessuna build, nessuna dipendenza. Unico JavaScript: poche righe in fondo alla pagina per far comparire gli elementi allo scorrimento (classe `.sale`); senza JavaScript tutto resta visibile. Font in locale nella cartella `fonts/` (Bricolage Grotesque, Source Sans 3, JetBrains Mono, solo subset latin, woff2), niente richieste a Google.
 
 ```
 python3 -m http.server 8000   # poi http://localhost:8000
 ```
 
-Hosting: GitHub Pages (repo pubblico), pubblicato dal workflow `.github/workflows/deploy.yml` a ogni push su `main`. URL: `https://nicologiacometto11.github.io/portfolio/`. Il workflow pubblica solo `index.html`, le cartelle `en/` e `fonts/`, `favicon.svg`, `og-image.png`, `foto.webp`: ogni file nuovo (immagini, CSS) va copiato anche nello step "Prepara la cartella da pubblicare".
+Hosting: GitHub Pages (repo pubblico), pubblicato dal workflow `.github/workflows/deploy.yml` a ogni push su `main`. URL: `https://nicologiacometto11.github.io/portfolio/`. Il workflow pubblica solo `index.html`, le cartelle `en/`, `fonts/` e `loghi/`, `favicon.svg`, `og-image.png`, `foto.webp` (la cartella `varianti/` NON va online): ogni file nuovo (immagini, CSS) va copiato anche nello step "Prepara la cartella da pubblicare".
 
 ## Lingue
 
@@ -24,16 +24,19 @@ Versione inglese in `en/index.html`, stessa struttura e stesso CSS (copiato). Og
 
 ## Struttura della pagina
 
-Selettore lingua IT/EN, header con nome, foto e scheda dati (sede, clienti in zona, formazione, disponibilità), poi le sezioni `#servizi`, `#lavori`, `#stack`, `#percorso`, `#chi-sono`, `#contatti` (WhatsApp, email, telefono, GitHub, LinkedIn) e il footer.
+Barra in alto fissa (logo NG, link alle sezioni, selettore IT/EN, bottone Contattami), hero su due colonne (ruolo, nome, frase, bottoni; foto a destra), fascia con le icone dei contatti (WhatsApp, Telefono, Gmail, GitHub, LinkedIn), poi le sezioni `#chi-sono` (con tre numeri), `#servizi` (card bianche con icone colorate), `#lavori` (card dei progetti con logo che si aprono con `<details>`), `#percorso` (studio e formazione a linea del tempo + strumenti a pillole) e `#contatti` (stesse icone della fascia, in un riquadro). Nessun footer.
 
-I lavori sono un registro a righe (tipo a sinistra, titolo, descrizione con "Leggi tutto" e tag a destra; da telefono prima il titolo), non card.
+Titoli delle sezioni: solo il nome della sezione, in grande, con il colore d'accento (classe `colorato`), senza punto finale e senza etichetta piccola sopra.
+
+Loghi dei progetti in `loghi/` (webp 160 px): Equipe Sport è la scritta del sito su nero (l'emblema quadrato online è solo 32 px), gli altri vengono dalle cartelle dei progetti.
 
 ## Design
 
-- Colori e font sono token CSS in `:root` all'inizio dello `<style>`. Non scrivere colori direttamente nei componenti.
-- Accento granata (`--accent`), sfondo grigio-azzurro chiaro. Il tema scuro segue `prefers-color-scheme` ed è definito con gli stessi token.
-- Layout responsive: sotto 760px le sezioni vanno su una colonna, sotto 560px anche le righe dei lavori.
-- Evitare: emoji come marcatori, gradienti viola-blu, tutto centrato, card con bordi arrotondati ovunque.
+- Tema "Oro e nero": fondo quasi nero con riflessi dorati (gradienti radiali sul `body`), testo bianco, accento oro (`--giallo`, `--arancio`), card bianche arrotondate.
+- Colori e font sono token CSS in `:root`. I colori dei servizi esterni (WhatsApp, Gmail, LinkedIn, Telefono come l'app di iPhone) restano i loro.
+- Variante verde salvata: `varianti/smeraldo.html` (stessa pagina, solo colori diversi; si vede con `python3 -m http.server` aprendo `/varianti/smeraldo.html`). Le altre varianti provate e scartate: originale blu/granata, Oceano, Antracite, Aurora, Tramonto, Foresta.
+- Layout responsive: sotto 900px tutto su una colonna e centrato, la barra mostra solo logo, IT/EN e Contattami; sotto 560px sparisce il nome accanto al logo.
+- Evitare: emoji come marcatori, gradienti viola-blu.
 
 ## Contenuti: regole
 
@@ -43,7 +46,7 @@ I lavori sono un registro a righe (tipo a sinistra, titolo, descrizione con "Leg
 
 ## CV
 
-La sezione `#percorso` viene dal CV (`~/Desktop/CV_Nicolo_Silvio_Giacometto.pdf`). Nel sito NON vanno data di nascita, indirizzo di casa, patente e foto. Il PDF non è pubblicato.
+La sezione `#percorso` viene dal CV (`~/Desktop/CV_Nicolo_Silvio_Giacometto.pdf`). Nel sito NON vanno data di nascita, indirizzo di casa e patente. La foto del CV è usata nell'hero su richiesta di Nicolò (è piccola, 250 px: non ingrandirla). Il PDF non è pubblicato.
 
 ## Progetti mostrati
 
