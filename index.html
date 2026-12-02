@@ -177,8 +177,12 @@
   details.proj summary .tessera { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; }
   details.proj summary h3 { font-size: 1.3rem; font-weight: 700; }
   details.proj summary .tipo { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--card-tenue); }
-  details.proj summary .piu { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #D9DAE2; display: grid; place-items: center; font-size: 1.3rem; line-height: 1; transition: transform .3s, background .3s; flex: none; }
+  details.proj summary .piu { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #D9DAE2; display: grid; place-items: center; font-size: 1.3rem; line-height: 1; transition: transform .3s, background .3s; flex: none; }
   details.proj[open] summary .piu { transform: rotate(45deg); background: var(--card-testo); color: #fff; border-color: var(--card-testo); }
+  /* "Visita il sito" sempre visibile nella riga del progetto, anche a card chiusa */
+  details.proj summary > div { flex: 1; min-width: 0; }
+  .vai-top { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 8px 14px; border-radius: 999px; background: var(--card-testo); color: #fff; font-size: .88rem; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s; }
+  .vai-top:hover { background: var(--giallo); color: var(--card-testo); }
   .proj .corpo { padding: 0 22px 22px; color: var(--card-tenue); font-size: .98rem; }
   .proj .corpo p + p { margin-top: 8px; }
   .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -231,6 +235,8 @@
     .chi, .testa-lavori { margin-inline: auto; }
   }
   @media (max-width: 560px) {
+    .vai-top { padding: 8px 11px; }
+    .vai-top .testo-vai { display: none; }
     .marchio .testo { display: none; }
   }
   @media (max-width: 420px) {
@@ -334,62 +340,56 @@
     <div class="progetti" style="margin-top:32px">
 
       <details class="proj sale">
-        <summary><span class="tessera logo pad nero"><img src="loghi/equipe.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Equipe Sport</h3><span class="tipo">E-commerce</span></div><span class="piu" aria-hidden="true">+</span></summary>
+        <summary><span class="tessera logo pad nero"><img src="loghi/equipe.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Equipe Sport</h3><span class="tipo">E-commerce</span></div><a class="vai-top" href="https://equipesport.it" target="_blank" rel="noopener" aria-label="Visita il sito: Equipe Sport"><span class="testo-vai">Visita il sito</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>Redesign del negozio Shopify di articoli sportivi di Grugliasco. Gestisco anche il magazzino online.</p>
           <p>Tema personalizzato con sezioni su misura (hero, categorie, banner di personalizzazione, pagina prodotto con acquisto per la stampa DTF) e un'app Shopify con una funzione di sconto per i prezzi. Spedizioni con MBE accanto a BRT, giacenze e catalogo aggiornati.</p>
           <ul class="tags"><li>Shopify</li><li>Liquid</li><li>Shopify Functions</li></ul>
-          <a class="vai" href="https://equipesport.it" target="_blank" rel="noopener">Visita il sito ↗</a>
         </div>
       </details>
 
       <details class="proj sale">
-        <summary><span class="tessera logo pad"><img src="loghi/slotto.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Slotto</h3><span class="tipo">SaaS · PWA</span></div><span class="piu" aria-hidden="true">+</span></summary>
+        <summary><span class="tessera logo pad"><img src="loghi/slotto.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Slotto</h3><span class="tipo">SaaS · PWA</span></div><a class="vai-top" href="https://slotto.eu" target="_blank" rel="noopener" aria-label="Visita il sito: Slotto"><span class="testo-vai">Visita il sito</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>Piattaforma di prenotazioni online per attività come maneggi, parrucchieri, personal trainer e circoli sportivi. I clienti prenotano da un link, senza registrarsi, e l'attività vede tutto in agenda.</p>
           <p>Ogni attività configura da sola servizi, orari, persone e cose. Ci sono lezioni di gruppo, prenotazioni inserite a mano, conferma automatica o manuale, disdetta e spostamento dal link del cliente, email di conferma e promemoria. Il database impedisce le doppie prenotazioni. L'agenda si installa sul telefono come app e c'è una demo da provare senza account.</p>
           <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Supabase</li><li>Drizzle</li></ul>
-          <a class="vai" href="https://slotto.eu" target="_blank" rel="noopener">Visita il sito ↗</a>
         </div>
       </details>
 
       <details class="proj sale">
-        <summary><span class="tessera logo"><img src="loghi/psychart.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Psychart</h3><span class="tipo">App mobile</span></div><span class="piu" aria-hidden="true">+</span></summary>
+        <summary><span class="tessera logo"><img src="loghi/psychart.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Psychart</h3><span class="tipo">App mobile</span></div><a class="vai-top" href="https://psychart.it" target="_blank" rel="noopener" aria-label="Visita il sito: Psychart"><span class="testo-vai">Visita il sito</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>App gratuita per psicologi e medici, sviluppata da solo. Gestisce pazienti, agenda, pagamenti, report PDF e una sezione per i pazienti studenti.</p>
           <p>Per i medici ci sono anche referti, ricette e certificati. I dati clinici sono cifrati sul dispositivo prima di arrivare al server e l'app funziona anche offline. Ho fatto anche il sito di presentazione, con privacy policy e DPIA.</p>
           <ul class="tags"><li>Flutter</li><li>FastAPI</li><li>PostgreSQL</li></ul>
-          <a class="vai" href="https://psychart.it" target="_blank" rel="noopener">Visita il sito ↗</a>
         </div>
       </details>
 
       <details class="proj sale">
-        <summary><span class="tessera logo"><img src="loghi/ranch.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>La Dea Ranch</h3><span class="tipo">Sito vetrina</span></div><span class="piu" aria-hidden="true">+</span></summary>
+        <summary><span class="tessera logo"><img src="loghi/ranch.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>La Dea Ranch</h3><span class="tipo">Sito vetrina</span></div><a class="vai-top" href="https://nicologiacometto11.github.io/la-dea-ranch/" target="_blank" rel="noopener" aria-label="Visita il sito: La Dea Ranch"><span class="testo-vai">Visita il sito</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>Sito per un centro ippico e azienda agricola di Val della Torre: attività, Winter Camp, contatti, social e foto vere del ranch. Pensato per chi arriva da Instagram con il telefono.</p>
           <p>Pubblicato con GitHub Pages. In una fase successiva gestirà richieste di contatto e prenotazioni.</p>
           <ul class="tags"><li>React</li><li>Vite</li><li>GitHub Pages</li></ul>
-          <a class="vai" href="https://nicologiacometto11.github.io/la-dea-ranch/" target="_blank" rel="noopener">Visita il sito ↗</a>
         </div>
       </details>
 
       <details class="proj sale">
-        <summary><span class="tessera logo"><img src="loghi/itstracker.webp?v=2" width="160" height="160" alt="" loading="lazy"></span><div><h3>itstracker</h3><span class="tipo">Web app · PWA</span></div><span class="piu" aria-hidden="true">+</span></summary>
+        <summary><span class="tessera logo"><img src="loghi/itstracker.webp?v=2" width="160" height="160" alt="" loading="lazy"></span><div><h3>itstracker</h3><span class="tipo">Web app · PWA</span></div><a class="vai-top" href="https://itsurri.github.io/itstracker/" target="_blank" rel="noopener" aria-label="Visita il sito: itstracker"><span class="testo-vai">Visita il sito</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>Tracker di serie TV e film installabile come app: libreria con progresso per episodio, prossimi episodi in uscita, statistiche e riepilogo annuale. Progetto fatto insieme a un socio.</p>
           <p>Con l'accesso Google ci sono sincronizzazione tra dispositivi, commenti, profili pubblici, amici, chat e notifiche. Dati da TMDB.</p>
           <ul class="tags"><li>JavaScript</li><li>Firebase</li><li>Firestore</li><li>TMDB</li></ul>
-          <a class="vai" href="https://itsurri.github.io/itstracker/" target="_blank" rel="noopener">Visita il sito ↗</a>
         </div>
       </details>
 
       <details class="proj sale">
-        <summary><span class="tessera logo"><img src="loghi/stars.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Stars &amp; Dungeons</h3><span class="tipo">Web app · PWA</span></div><span class="piu" aria-hidden="true">+</span></summary>
+        <summary><span class="tessera logo"><img src="loghi/stars.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Stars &amp; Dungeons</h3><span class="tipo">Web app · PWA</span></div><a class="vai-top" href="https://nicologiacometto11.github.io/stars-and-dungeons/" target="_blank" rel="noopener" aria-label="Visita il sito: Stars &amp; Dungeons"><span class="testo-vai">Visita il sito</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>Companion per un gioco di ruolo da tavolo.</p>
           <p>Ogni giocatore ha un account e una scheda che resta nel tempo: statistiche calcolate dalle regole, negozio, inventario, bestiario e craft. Il Master ha una vista dedicata con il tavolo di gioco condiviso in tempo reale.</p>
           <ul class="tags"><li>React</li><li>Vite</li><li>Supabase</li></ul>
-          <a class="vai" href="https://nicologiacometto11.github.io/stars-and-dungeons/" target="_blank" rel="noopener">Visita il sito ↗</a>
         </div>
       </details>
 
