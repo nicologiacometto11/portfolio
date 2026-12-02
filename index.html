@@ -441,6 +441,24 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     el.forEach(function (e) { io.observe(e); });
   })();
+  // Link interni: scorrono alla sezione senza aggiungere #sezione all'indirizzo,
+  // così ricaricando la pagina si riparte dall'inizio
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      var dest = id ? document.getElementById(id) : null;
+      e.preventDefault();
+      if (dest) dest.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.replaceState(null, '', location.pathname + location.search);
+    });
+  });
+  // Ricaricando la pagina si torna sempre in cima
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type === 'reload') {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
 </script>
 </body>
 </html>
