@@ -52,9 +52,9 @@
   .barra { position: sticky; top: 0; z-index: 50; background: rgba(3,17,12,.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.08); }
   .nav { display: flex; align-items: center; gap: 24px; min-height: 68px; }
   .marchio { display: flex; align-items: center; gap: 12px; }
-  .marchio .cerchio { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; flex: none;
-    font-family: var(--font-display); font-weight: 800; font-size: .95rem; letter-spacing: -0.02em; color: var(--card-testo);
-    background: linear-gradient(135deg, var(--giallo), var(--arancio)); box-shadow: 0 8px 20px -8px rgba(16,185,129,.8); transition: transform .3s; }
+  .marchio .cerchio { width: 42px; height: 42px; border-radius: 12px; flex: none; overflow: hidden; background: #FFFFFF;
+    box-shadow: 0 8px 20px -10px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.12); transition: transform .3s; }
+  .marchio .cerchio img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .marchio .testo { display: grid; line-height: 1.15; }
   .marchio .nome-breve { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; letter-spacing: -0.01em; color: var(--bianco); }
   .marchio .sotto { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--tenue); }
@@ -223,7 +223,7 @@
 
 <div class="barra">
   <nav class="wrap nav" aria-label="Principale">
-    <a class="marchio" href="#"><span class="cerchio">NG</span><span class="testo"><span class="nome-breve">Nicolò Silvio Giacometto</span><span class="sotto">Sviluppatore web e mobile</span></span></a>
+    <a class="marchio" href="#"><span class="cerchio"><img src="../logo-ng.webp" width="160" height="160" alt=""></span><span class="testo"><span class="nome-breve">Nicolò Silvio Giacometto</span><span class="sotto">Sviluppatore web e mobile</span></span></a>
     <ul>
       <li><a href="#chi-sono">Chi sono</a></li>
       <li><a href="#servizi">Cosa faccio</a></li>
