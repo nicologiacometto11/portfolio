@@ -16,7 +16,7 @@ Sito statico: un solo file `index.html` con HTML e CSS dentro, nessuna build, ne
 python3 -m http.server 8000   # poi http://localhost:8000
 ```
 
-Hosting: GitHub Pages (repo pubblico), pubblicato dal workflow `.github/workflows/deploy.yml` a ogni push su `main`. URL: `https://nicologiacometto11.github.io/portfolio/`. Il workflow pubblica solo `index.html`, le cartelle `en/`, `fonts/` e `loghi/`, `favicon.svg`, `og-image.png`, `foto.webp`, `logo-ng.webp` (la cartella `varianti/` NON va online): ogni file nuovo (immagini, CSS) va copiato anche nello step "Prepara la cartella da pubblicare".
+Hosting: GitHub Pages (repo pubblico), pubblicato dal workflow `.github/workflows/deploy.yml` a ogni push su `main`. URL: `https://nicologiacometto11.github.io/portfolio/`. Il workflow pubblica solo `index.html`, le cartelle `en/`, `fonts/` e `loghi/`, `favicon.png`, `apple-touch-icon.png`, `og-image.png`, `foto.webp`, `logo-ng.webp` (la cartella `varianti/` NON va online): ogni file nuovo (immagini, CSS) va copiato anche nello step "Prepara la cartella da pubblicare".
 
 ## Lingue
 

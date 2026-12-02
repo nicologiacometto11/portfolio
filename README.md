@@ -18,7 +18,7 @@ e vai su http://localhost:8000.
 
 Il sito è su GitHub Pages: https://nicologiacometto11.github.io/portfolio/
 
-Il workflow `.github/workflows/deploy.yml` lo pubblica a ogni push su `main`, oppure a mano da Actions → "Run workflow". Non c'è build: vengono pubblicati solo `index.html`, `en/`, `fonts/`, `loghi/`, `favicon.svg`, `og-image.png`, `foto.webp` e `logo-ng.webp`. La cartella `varianti/` resta solo nel repo. Un file nuovo va aggiunto anche allo step "Prepara la cartella da pubblicare" del workflow.
+Il workflow `.github/workflows/deploy.yml` lo pubblica a ogni push su `main`, oppure a mano da Actions → "Run workflow". Non c'è build: vengono pubblicati solo `index.html`, `en/`, `fonts/`, `loghi/`, `favicon.png`, `apple-touch-icon.png`, `og-image.png`, `foto.webp` e `logo-ng.webp`. La cartella `varianti/` resta solo nel repo. Un file nuovo va aggiunto anche allo step "Prepara la cartella da pubblicare" del workflow.
 
 Impostazione da fare una volta sola: Settings → Pages → Source = GitHub Actions.
 
