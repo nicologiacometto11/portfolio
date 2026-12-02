@@ -75,14 +75,26 @@
   .marchio .sotto { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--tenue); }
   .marchio:hover { color: inherit; }
   .marchio:hover .cerchio { transform: rotate(-8deg) scale(1.05); }
-  .nav ul { list-style: none; display: flex; gap: 4px; margin-left: auto; font-size: .95rem; }
-  .nav ul a { display: block; padding: 8px 14px; border-radius: 999px; color: var(--tenue); transition: color .2s, background .2s; }
-  .nav ul a:hover { color: var(--bianco); background: rgba(255,255,255,.08); }
+  .nav > ul { list-style: none; display: flex; gap: 4px; margin-left: auto; font-size: .95rem; }
+  .nav > ul a { display: block; padding: 8px 14px; border-radius: 999px; color: var(--tenue); transition: color .2s, background .2s; }
+  .nav > ul a:hover { color: var(--bianco); background: rgba(255,255,255,.08); }
   .nav .destra { display: flex; align-items: center; gap: 12px; }
   .lingua { display: flex; font-family: var(--font-mono); font-size: .72rem; border: 1px solid var(--riga); border-radius: 999px; padding: 3px; }
   .lingua a, .lingua span { padding: 4px 9px; border-radius: 999px; }
   .lingua [aria-current] { background: var(--bianco); color: var(--card-testo); }
   .nav .btn { padding: 9px 18px; font-size: .95rem; }
+
+  /* Menu da telefono: tre lineette che aprono l'elenco delle sezioni (visibile sotto 900px) */
+  .menu { display: none; }
+  .menu summary { list-style: none; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--riga); display: grid; place-content: center; gap: 5px; cursor: pointer; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--bianco); transition: transform .25s, opacity .25s; }
+  .menu[open] summary span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu[open] summary span:nth-child(2) { opacity: 0; }
+  .menu[open] summary span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .menu-lista { list-style: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--notte); border-bottom: 1px solid var(--riga); padding: 4px 16px 18px; box-shadow: 0 24px 40px -20px rgba(0,0,0,.8); }
+  .menu-lista a { display: block; padding: 14px 4px; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; border-bottom: 1px solid var(--riga); }
+  .menu-lista li:last-child a { border-bottom: 0; color: var(--giallo); }
 
   /* Hero */
   .hero { min-height: calc(88vh - 68px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: 40px 64px; padding-block: 24px 64px; }
@@ -203,7 +215,8 @@
     .hero .lead { margin-inline: auto; }
     .hero .cta { justify-content: center; }
     .ritratto { width: 240px; margin-top: 8px; }
-    .nav ul { display: none; }
+    .nav > ul { display: none; }
+    .menu { display: block; order: 3; }
     .nav .destra { margin-left: auto; }
     .due, .progetti { grid-template-columns: minmax(0, 1fr); }
     .sez { text-align: center; padding-block: 56px; }
@@ -228,7 +241,14 @@
     *, .js .sale { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
   }
 </style>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js')  // Menu da telefono: si chiude quando scegli una sezione o premi Esc
+  document.querySelectorAll('.menu a').forEach(function (a) {
+    a.addEventListener('click', function () { a.closest('details').removeAttribute('open'); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.querySelectorAll('.menu[open]').forEach(function (m) { m.removeAttribute('open'); });
+  });
+</script>
 </head>
 <body>
 
@@ -242,6 +262,7 @@
       <li><a href="#percorso">Percorso</a></li>
     </ul>
     <div class="destra">
+      <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><ul class="menu-lista"><li><a href="#chi-sono">Chi sono</a></li><li><a href="#servizi">Cosa faccio</a></li><li><a href="#lavori">Progetti</a></li><li><a href="#percorso">Studio e formazione</a></li><li><a href="#contatti">Contatti</a></li></ul></details>
       <div class="lingua"><span aria-current="page">IT</span><a href="en/" hreflang="en" lang="en">EN</a></div>
       <a class="btn" href="#contatti">Contattami</a>
     </div>

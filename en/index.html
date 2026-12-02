@@ -14,7 +14,7 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:site_name" content="Nicolò Silvio Giacometto">
 <meta property="og:title" content="Nicolò Silvio Giacometto · Web and mobile developer in Turin">
-<meta property="og:description" content="Business websites, e-commerce, web apps and iOS and Android apps, built to measure.">
+<meta property="og:description" content="Business websites, e-commerce, web apps and iOS and Android apps, tailor-made.">
 <meta property="og:url" content="https://nicologiacometto11.github.io/portfolio/en/">
 <meta property="og:image" content="https://nicologiacometto11.github.io/portfolio/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -75,14 +75,26 @@
   .marchio .sotto { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--tenue); }
   .marchio:hover { color: inherit; }
   .marchio:hover .cerchio { transform: rotate(-8deg) scale(1.05); }
-  .nav ul { list-style: none; display: flex; gap: 4px; margin-left: auto; font-size: .95rem; }
-  .nav ul a { display: block; padding: 8px 14px; border-radius: 999px; color: var(--tenue); transition: color .2s, background .2s; }
-  .nav ul a:hover { color: var(--bianco); background: rgba(255,255,255,.08); }
+  .nav > ul { list-style: none; display: flex; gap: 4px; margin-left: auto; font-size: .95rem; }
+  .nav > ul a { display: block; padding: 8px 14px; border-radius: 999px; color: var(--tenue); transition: color .2s, background .2s; }
+  .nav > ul a:hover { color: var(--bianco); background: rgba(255,255,255,.08); }
   .nav .destra { display: flex; align-items: center; gap: 12px; }
   .lingua { display: flex; font-family: var(--font-mono); font-size: .72rem; border: 1px solid var(--riga); border-radius: 999px; padding: 3px; }
   .lingua a, .lingua span { padding: 4px 9px; border-radius: 999px; }
   .lingua [aria-current] { background: var(--bianco); color: var(--card-testo); }
   .nav .btn { padding: 9px 18px; font-size: .95rem; }
+
+  /* Menu da telefono: tre lineette che aprono l'elenco delle sezioni (visibile sotto 900px) */
+  .menu { display: none; }
+  .menu summary { list-style: none; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--riga); display: grid; place-content: center; gap: 5px; cursor: pointer; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--bianco); transition: transform .25s, opacity .25s; }
+  .menu[open] summary span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu[open] summary span:nth-child(2) { opacity: 0; }
+  .menu[open] summary span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .menu-lista { list-style: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--notte); border-bottom: 1px solid var(--riga); padding: 4px 16px 18px; box-shadow: 0 24px 40px -20px rgba(0,0,0,.8); }
+  .menu-lista a { display: block; padding: 14px 4px; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; border-bottom: 1px solid var(--riga); }
+  .menu-lista li:last-child a { border-bottom: 0; color: var(--giallo); }
 
   /* Hero */
   .hero { min-height: calc(88vh - 68px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: 40px 64px; padding-block: 24px 64px; }
@@ -203,7 +215,8 @@
     .hero .lead { margin-inline: auto; }
     .hero .cta { justify-content: center; }
     .ritratto { width: 240px; margin-top: 8px; }
-    .nav ul { display: none; }
+    .nav > ul { display: none; }
+    .menu { display: block; order: 3; }
     .nav .destra { margin-left: auto; }
     .due, .progetti { grid-template-columns: minmax(0, 1fr); }
     .sez { text-align: center; padding-block: 56px; }
@@ -228,7 +241,14 @@
     *, .js .sale { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
   }
 </style>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js')  // Menu da telefono: si chiude quando scegli una sezione o premi Esc
+  document.querySelectorAll('.menu a').forEach(function (a) {
+    a.addEventListener('click', function () { a.closest('details').removeAttribute('open'); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.querySelectorAll('.menu[open]').forEach(function (m) { m.removeAttribute('open'); });
+  });
+</script>
 </head>
 <body>
 
@@ -242,6 +262,7 @@
       <li><a href="#percorso">Background</a></li>
     </ul>
     <div class="destra">
+      <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><ul class="menu-lista"><li><a href="#chi-sono">About me</a></li><li><a href="#servizi">What I do</a></li><li><a href="#lavori">Projects</a></li><li><a href="#percorso">Background</a></li><li><a href="#contatti">Contact</a></li></ul></details>
       <div class="lingua"><a href="../" hreflang="it" lang="it">IT</a><span aria-current="page">EN</span></div>
       <a class="btn" href="#contatti">Contact me</a>
     </div>
@@ -282,7 +303,7 @@
     <div class="sale chi">
       <h2 class="colorato">About me</h2>
       <p class="intro">I'm in my final year of Computer Science at the University of Turin and work part-time as a developer. I run freelance projects for shops, local businesses and professionals.</p>
-      <p class="intro">I use Claude Code, the only AI tool I work with, to handle several projects at once and get help, since I work on my own.</p>
+      <p class="intro">I use Claude Code, the only AI tool I work with, to manage several projects at once and get a hand, since I work alone.</p>
       <div class="numeri">
         <div><strong>6</strong><span>projects online</span></div>
         <div><strong>TO</strong><span>based in Collegno</span></div>
@@ -298,24 +319,24 @@
     </div>
     <div class="pila">
       <div class="card sale"><span class="tessera g"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><h3>Business websites</h3><p>Clear, fast pages that read well on a phone.</p></div></div>
-      <div class="card sale"><span class="tessera p"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></span><div><h3>E-commerce</h3><p>Redesign, catalogue, shipping, couriers and marketplaces.</p></div></div>
+      <div class="card sale"><span class="tessera p"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></span><div><h3>E-commerce</h3><p>Store redesign, catalogue, shipping, couriers and marketplaces.</p></div></div>
       <div class="card sale"><span class="tessera a"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><div><h3>Custom web apps</h3><p>Management tools for professionals.</p></div></div>
-      <div class="card sale"><span class="tessera r"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><h3>iOS and Android apps</h3><p>Built with Flutter, with a server and database.</p></div></div>
-      <div class="card sale"><span class="tessera n"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.3L3 18l3 3 6.4-6.3a4 4 0 0 0 5.3-5.4l-2.6 2.6-2.3-.7-.7-2.3z"/></svg></span><div><h3>Existing code</h3><p>Fixes, refactoring and new features.</p></div></div>
+      <div class="card sale"><span class="tessera r"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><h3>iOS and Android apps</h3><p>Flutter apps with their own server and database.</p></div></div>
+      <div class="card sale"><span class="tessera n"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.3L3 18l3 3 6.4-6.3a4 4 0 0 0 5.3-5.4l-2.6 2.6-2.3-.7-.7-2.3z"/></svg></span><div><h3>Improving existing code</h3><p>Fixes, refactoring and new features.</p></div></div>
     </div>
   </section>
 
   <section class="sez" id="lavori">
     <div class="sale testa-lavori">
       <h2>Projects</h2>
-      <p class="intro">Tap a project to read the details.</p>
+      <p class="intro">Tap a project to see the details.</p>
     </div>
     <div class="progetti" style="margin-top:32px">
 
       <details class="proj sale">
         <summary><span class="tessera logo pad nero"><img src="../loghi/equipe.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Equipe Sport</h3><span class="tipo">E-commerce</span></div><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
-          <p>Redesign of the Shopify store of a sporting goods shop in Grugliasco. I also manage the online inventory.</p>
+          <p>Shopify store redesign for a sporting goods shop in Grugliasco. I also manage the online inventory.</p>
           <p>Custom theme with bespoke sections (hero, categories, personalisation banner, product page with DTF print ordering) and a Shopify app with a discount function for pricing. Shipping with MBE alongside BRT, stock and catalogue kept up to date.</p>
           <ul class="tags"><li>Shopify</li><li>Liquid</li><li>Shopify Functions</li></ul>
           <a class="vai" href="https://equipesport.it" target="_blank" rel="noopener">Visit the site ↗</a>
@@ -326,7 +347,7 @@
         <summary><span class="tessera logo pad"><img src="../loghi/slotto.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Slotto</h3><span class="tipo">SaaS · PWA</span></div><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>Online booking platform for businesses such as riding centres, hairdressers, personal trainers and sports clubs. Customers book from a link, with no sign-up, and the business sees everything in its calendar.</p>
-          <p>Each business sets up its own services, opening hours, staff and equipment. It has group lessons, manual bookings, automatic or manual confirmation, cancellation and rescheduling from the customer's link, confirmation and reminder emails. The database prevents double bookings. The calendar installs on the phone as an app and there is a demo you can try without an account.</p>
+          <p>Each business sets up its own services, opening hours, staff and equipment. It supports group lessons, bookings added by hand, automatic or manual confirmation, cancelling and rescheduling from the customer's link, and confirmation and reminder emails. The database prevents double bookings. The calendar can be installed on a phone as an app, and there's a demo you can try without an account.</p>
           <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Supabase</li><li>Drizzle</li></ul>
           <a class="vai" href="https://slotto.eu" target="_blank" rel="noopener">Visit the site ↗</a>
         </div>
@@ -335,8 +356,8 @@
       <details class="proj sale">
         <summary><span class="tessera logo"><img src="../loghi/psychart.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Psychart</h3><span class="tipo">Mobile app</span></div><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
-          <p>Free app for psychologists and doctors, built on my own. It handles patients, calendar, payments, PDF reports and a section for student patients.</p>
-          <p>Doctors also get medical reports, prescriptions and certificates. Clinical data is encrypted on the device before it reaches the server, and the app also works offline. I built the product website too, with privacy policy and DPIA.</p>
+          <p>Free app for psychologists and doctors, built entirely by me. It handles patients, calendar, payments, PDF reports and a section for student patients.</p>
+          <p>Doctors also get medical reports, prescriptions and certificates. Clinical data is encrypted on the device before it reaches the server, and the app also works offline. I also built its website, including the privacy policy and DPIA.</p>
           <ul class="tags"><li>Flutter</li><li>FastAPI</li><li>PostgreSQL</li></ul>
           <a class="vai" href="https://psychart.it" target="_blank" rel="noopener">Visit the site ↗</a>
         </div>
@@ -345,8 +366,8 @@
       <details class="proj sale">
         <summary><span class="tessera logo"><img src="../loghi/ranch.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>La Dea Ranch</h3><span class="tipo">Business website</span></div><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
-          <p>Website for a horse riding centre and farm in Val della Torre: activities, Winter Camp, contacts, social links and real photos of the ranch. Designed for visitors coming from Instagram on their phone.</p>
-          <p>Published with GitHub Pages. A later phase will handle contact requests and bookings.</p>
+          <p>Website for a riding centre and farm in Val della Torre: activities, Winter Camp, contacts, social links and real photos of the ranch. Designed for visitors coming from Instagram on their phone.</p>
+          <p>Published with GitHub Pages. Contact requests and bookings will come in a later phase.</p>
           <ul class="tags"><li>React</li><li>Vite</li><li>GitHub Pages</li></ul>
           <a class="vai" href="https://nicologiacometto11.github.io/la-dea-ranch/" target="_blank" rel="noopener">Visit the site ↗</a>
         </div>
@@ -355,7 +376,7 @@
       <details class="proj sale">
         <summary><span class="tessera logo"><img src="../loghi/itstracker.webp?v=2" width="160" height="160" alt="" loading="lazy"></span><div><h3>itstracker</h3><span class="tipo">Web app · PWA</span></div><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
-          <p>TV series and film tracker that installs as an app: library with per-episode progress, upcoming episodes, stats and a yearly recap. Built together with a partner.</p>
+          <p>TV show and film tracker you can install as an app: library with per-episode progress, upcoming episodes, stats and a yearly recap. Built together with a partner.</p>
           <p>With Google sign-in you get sync across devices, comments, public profiles, friends, chat and notifications. Data from TMDB.</p>
           <ul class="tags"><li>JavaScript</li><li>Firebase</li><li>Firestore</li><li>TMDB</li></ul>
           <a class="vai" href="https://itsurri.github.io/itstracker/" target="_blank" rel="noopener">Visit the site ↗</a>
@@ -366,7 +387,7 @@
         <summary><span class="tessera logo"><img src="../loghi/stars.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Stars &amp; Dungeons</h3><span class="tipo">Web app · PWA</span></div><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>Companion app for a tabletop role-playing game.</p>
-          <p>Each player has an account and a character sheet that lasts over time: stats calculated from the rules, shop, inventory, bestiary and crafting. The Game Master has a dedicated view with a shared game table in real time.</p>
+          <p>Each player has an account and a character sheet that lasts over time: stats calculated from the rules, shop, inventory, bestiary and crafting. The Game Master has a dedicated view with a shared, real-time game table.</p>
           <ul class="tags"><li>React</li><li>Vite</li><li>Supabase</li></ul>
           <a class="vai" href="https://nicologiacometto11.github.io/stars-and-dungeons/" target="_blank" rel="noopener">Visit the site ↗</a>
         </div>
@@ -383,7 +404,7 @@
         <li><span class="quando">11/2025 – 03/2026</span><strong>GNU/Linux Basics course</strong><span class="dove">NetStudent and WEEE Open</span></li>
         <li><span class="quando">09/2025 – 10/2025</span><strong>Challenge For Skill</strong><span class="dove">University of Turin</span></li>
         <li><span class="quando">2018 – 2023</span><strong>Technical high school diploma in Electronics</strong><span class="dove">ITI Ettore Majorana, Grugliasco. Final grade 82/100</span></li>
-        <li><span class="quando">Languages</span><strong>Italian native, English B2</strong><span class="dove">Cambridge PET certificate</span></li>
+        <li><span class="quando">Languages</span><strong>Italian (native), English (B2)</strong><span class="dove">Cambridge PET certificate</span></li>
       </ul>
     </div>
     <div class="sale">
@@ -397,7 +418,7 @@
   <section class="contatti" id="contatti">
     <div class="sale">
       <h2 class="colorato">Contact</h2>
-      <p>Have a project or a website to redo? I'm available for new work in and around Turin, or remotely.</p>
+      <p>Got a project, or a website that needs redoing? I'm available for new work in and around Turin, or remotely.</p>
       <div class="social">
         <a class="wa" href="https://wa.me/393792668315?text=Hi%20Nicol%C3%B2%2C%20I%27m%20writing%20from%20your%20website" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span><span class="lab-c">WhatsApp</span></a>
         <a class="tel" href="tel:+393792668315" aria-label="Phone"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span class="lab-c">+39 379 266 8315</span></a>
