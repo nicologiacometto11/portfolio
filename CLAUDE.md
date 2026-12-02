@@ -10,7 +10,7 @@ Seconda versione, tema "Oro e nero" (dicembre 2026), pagina singola in italiano 
 
 ## Stack e comandi
 
-Sito statico: un solo file `index.html` con HTML e CSS dentro, nessuna build, nessuna dipendenza. Unico JavaScript: poche righe in fondo alla pagina per far comparire gli elementi allo scorrimento (classe `.sale`); senza JavaScript tutto resta visibile. Font in locale nella cartella `fonts/` (Bricolage Grotesque, Source Sans 3, JetBrains Mono, solo subset latin, woff2), niente richieste a Google.
+Sito statico: un solo file `index.html` con HTML e CSS dentro, nessuna build, nessuna dipendenza. JavaScript solo in fondo alla pagina, poche righe: comparsa degli elementi allo scorrimento (classe `.sale`), chiusura del menu da telefono (`details.menu`), link interni che scorrono senza aggiungere `#sezione` all'indirizzo e ritorno in cima quando si ricarica. Senza JavaScript tutto resta visibile e usabile. Font in locale nella cartella `fonts/` (Bricolage Grotesque, Source Sans 3, JetBrains Mono, solo subset latin, woff2), niente richieste a Google.
 
 ```
 python3 -m http.server 8000   # poi http://localhost:8000
@@ -24,7 +24,7 @@ Versione inglese in `en/index.html`, stessa struttura e stesso CSS (copiato). Og
 
 ## Struttura della pagina
 
-Barra in alto fissa (logo NG, link alle sezioni, selettore IT/EN, bottone Contattami), hero su due colonne (ruolo, nome, frase, bottoni; foto a destra), fascia con le icone dei contatti (WhatsApp, Telefono, Gmail, GitHub, LinkedIn), poi le sezioni `#chi-sono` (con tre numeri), `#servizi` (card bianche con icone colorate), `#lavori` (card dei progetti con logo che si aprono con `<details>`), `#percorso` (studio e formazione a linea del tempo + strumenti a pillole) e `#contatti` (stesse icone della fascia, in un riquadro). Nessun footer.
+Barra in alto fissa (logo NG, link alle sezioni, selettore IT/EN, bottone Contattami, menu a tendina da telefono), hero su due colonne (ruolo, nome, frase, bottoni; foto a destra), fascia con le icone dei contatti (WhatsApp, Telefono, Gmail, GitHub, LinkedIn), poi le sezioni `#chi-sono` (con tre numeri), `#servizi` (card bianche con icone colorate), `#lavori` (card dei progetti con logo che si aprono con `<details>`), `#percorso` (studio e formazione a linea del tempo + strumenti a pillole) e `#contatti` (stesse icone della fascia, in un riquadro). Nessun footer.
 
 Titoli delle sezioni: solo il nome della sezione, in grande, con il colore d'accento (classe `colorato`), senza punto finale e senza etichetta piccola sopra.
 
@@ -35,7 +35,7 @@ Loghi dei progetti in `loghi/` (webp 160 px): Equipe Sport è la scritta del sit
 - Tema "Oro e nero": fondo quasi nero con riflessi dorati (gradienti radiali sul `body`), testo bianco, accento oro (`--giallo`, `--arancio`), card bianche arrotondate.
 - Colori e font sono token CSS in `:root`. I colori dei servizi esterni (WhatsApp, Gmail, LinkedIn, Telefono come l'app di iPhone) restano i loro.
 - Variante verde salvata: `varianti/smeraldo.html` (stessa pagina, solo colori diversi; si vede con `python3 -m http.server` aprendo `/varianti/smeraldo.html`). Le altre varianti provate e scartate: originale blu/granata, Oceano, Antracite, Aurora, Tramonto, Foresta.
-- Layout responsive: sotto 900px tutto su una colonna e centrato, la barra mostra solo logo, IT/EN e Contattami; sotto 560px sparisce il nome accanto al logo.
+- Layout responsive: sotto 900px tutto su una colonna e centrato, la barra mostra logo, IT/EN, Contattami e il menu a tre lineette; sotto 560px sparisce il nome accanto al logo.
 - Evitare: emoji come marcatori, gradienti viola-blu.
 
 ## Contenuti: regole
@@ -69,6 +69,10 @@ Tennis Manager e Stream Utility sono stati tolti dal sito.
 - Con un dominio personale aggiornare gli URL assoluti nei meta tag (`og:url`, `og:image`, `canonical`, `hreflang`).
 
 ## Proposte non ancora fatte
+
+- Screenshot dentro le card dei progetti (quando si aprono).
+- Foto più grande e meno da documento per l'hero (quella del CV è 250 px).
+- Cache: quando si cambia un'immagine aggiungere `?v=N` al suo indirizzo nella pagina (GitHub Pages fa tenere i file in cache 10 minuti).
 
 - Recensioni vere dei clienti (Dea Ranch, Equipe Sport), con permesso a pubblicarle.
 - Mini casi di studio per i lavori per clienti: com'era prima, cosa ho fatto, com'è adesso (solo fatti veri).
