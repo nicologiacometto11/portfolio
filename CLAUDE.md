@@ -58,6 +58,7 @@ Descritti guardando le cartelle in `~/Sviluppo` (3 novembre 2026):
 - La Dea Ranch: sito vetrina React/Vite su GitHub Pages, centro ippico di Val della Torre (in corso)
 - itstracker: tracker serie TV e film, PWA con Firebase e TMDB (fatto con un socio, repo sotto l'org `itsurri`), `itsurri.github.io/itstracker`
 - Stars & Dungeons: companion web per un GDR, React/Vite/Supabase
+- Countdown Esami: PWA per un gruppo di amici (esami, studio, classifica), React/TypeScript/Vite/Supabase, cartella `~/Sviluppo/countdown-esami`. Nel sito è senza link: è un'app privata del gruppo
 
 Tennis Manager e Stream Utility sono stati tolti dal sito.
 

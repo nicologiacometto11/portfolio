@@ -24,7 +24,7 @@ Impostazione da fare una volta sola: Settings → Pages → Source = GitHub Acti
 
 ## Contenuto
 
-Tema "Oro e nero". Barra in alto, hero con foto, icone dei contatti, poi Chi sono, Cosa faccio, Progetti (Equipe Sport, Slotto, Psychart, La Dea Ranch, itstracker, Stars & Dungeons, con i loro loghi), Studio e formazione, Strumenti e Contatti.
+Tema "Oro e nero". Barra in alto, hero con foto, icone dei contatti, poi Chi sono, Cosa faccio, Progetti (Equipe Sport, Slotto, Psychart, La Dea Ranch, itstracker, Stars & Dungeons, Countdown Esami, con i loro loghi), Studio e formazione, Strumenti e Contatti.
 
 Versione inglese in `en/index.html` (`/portfolio/en/`). Ogni modifica ai testi va fatta in tutte e due le pagine.
 
