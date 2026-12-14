@@ -7,3 +7,4 @@ node_modules/
 *.log
 *.report.html
 Claude outputs/
+CLAUDE.md
