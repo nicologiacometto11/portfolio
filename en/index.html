@@ -185,6 +185,13 @@
   .vai-top:hover { background: var(--giallo); color: var(--card-testo); }
   .proj .corpo { padding: 0 22px 22px; color: var(--card-tenue); font-size: .98rem; }
   .proj .corpo p + p { margin-top: 8px; }
+  /* Anteprima grande sopra la riga del progetto */
+  details.proj summary { flex-wrap: wrap; }
+  .anteprima { display: block; flex: none; width: calc(100% + 36px); max-width: none; margin: -16px -20px 0 -16px; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top; border-bottom: 1px solid #E4E5EC; }
+  @media (min-width: 901px) {
+    /* ultima card da sola nella riga: al centro */
+    details.proj:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 9px); justify-self: center; }
+  }
   .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .tags li { font-family: var(--font-mono); font-size: .75rem; background: #EEEEF3; color: var(--card-testo); padding: 4px 10px; border-radius: 999px; }
 
@@ -338,7 +345,7 @@
     <div class="progetti" style="margin-top:32px">
 
       <details class="proj sale">
-        <summary><span class="tessera logo pad"><img src="../loghi/slotto.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Slotto</h3><span class="tipo">SaaS · PWA</span></div><a class="vai-top" href="https://slotto.eu" target="_blank" rel="noopener" aria-label="Visit the site: Slotto"><span class="testo-vai">Visit the site</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
+        <summary><img class="anteprima" src="../anteprime/slotto.webp" width="1100" height="688" alt="Screenshot of Slotto" loading="lazy"><span class="tessera logo pad"><img src="../loghi/slotto.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Slotto</h3><span class="tipo">SaaS · PWA</span></div><a class="vai-top" href="https://slotto.eu" target="_blank" rel="noopener" aria-label="Visit the site: Slotto"><span class="testo-vai">Visit the site</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>Online booking platform for businesses such as riding centres, hairdressers, personal trainers and sports clubs. Customers book from a link, with no sign-up, and the business sees everything in its calendar.</p>
           <p>Each business sets up its own services, opening hours, staff and equipment. It supports group lessons, bookings added by hand, automatic or manual confirmation, cancelling and rescheduling from the customer's link, and confirmation and reminder emails. The database prevents double bookings. The calendar can be installed on a phone as an app, and there's a demo you can try without an account.</p>
@@ -347,7 +354,7 @@
       </details>
 
       <details class="proj sale">
-        <summary><span class="tessera logo"><img src="../loghi/psychart.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Psychart</h3><span class="tipo">Mobile app</span></div><a class="vai-top" href="https://psychart.it" target="_blank" rel="noopener" aria-label="Visit the site: Psychart"><span class="testo-vai">Visit the site</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
+        <summary><img class="anteprima" src="../anteprime/psychart.webp" width="1100" height="688" alt="Screenshot of Psychart" loading="lazy"><span class="tessera logo"><img src="../loghi/psychart.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Psychart</h3><span class="tipo">Mobile app</span></div><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>Free app for psychologists and doctors, built entirely by me. It handles patients, calendar, payments, PDF reports and a section for student patients.</p>
           <p>Doctors also get medical reports, prescriptions and certificates. Clinical data is encrypted on the device before it reaches the server, and the app also works offline. I also built its website, including the privacy policy and DPIA.</p>
@@ -356,7 +363,7 @@
       </details>
 
       <details class="proj sale">
-        <summary><span class="tessera logo pad nero"><img src="../loghi/equipe.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Equipe Sport</h3><span class="tipo">E-commerce</span></div><a class="vai-top" href="https://equipesport.it" target="_blank" rel="noopener" aria-label="Visit the site: Equipe Sport"><span class="testo-vai">Visit the site</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
+        <summary><img class="anteprima" src="../anteprime/equipe.webp" width="1100" height="688" alt="Screenshot of Equipe Sport" loading="lazy"><span class="tessera logo pad nero"><img src="../loghi/equipe.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Equipe Sport</h3><span class="tipo">E-commerce</span></div><a class="vai-top" href="https://equipesport.it" target="_blank" rel="noopener" aria-label="Visit the site: Equipe Sport"><span class="testo-vai">Visit the site</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>Shopify store redesign for a sporting goods shop in Grugliasco. I also manage the online inventory.</p>
           <p>Custom theme with bespoke sections (hero, categories, personalisation banner, product page with DTF print ordering) and a Shopify app with a discount function for pricing. Shipping with MBE alongside BRT, stock and catalogue kept up to date.</p>
@@ -365,7 +372,7 @@
       </details>
 
       <details class="proj sale">
-        <summary><span class="tessera logo"><img src="../loghi/ranch.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>La Dea Ranch</h3><span class="tipo">Business website</span></div><a class="vai-top" href="https://nicologiacometto11.github.io/la-dea-ranch/" target="_blank" rel="noopener" aria-label="Visit the site: La Dea Ranch"><span class="testo-vai">Visit the site</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
+        <summary><img class="anteprima" src="../anteprime/ranch.webp" width="1100" height="688" alt="Screenshot of La Dea Ranch" loading="lazy"><span class="tessera logo"><img src="../loghi/ranch.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>La Dea Ranch</h3><span class="tipo">Business website</span></div><a class="vai-top" href="https://nicologiacometto11.github.io/la-dea-ranch/" target="_blank" rel="noopener" aria-label="Visit the site: La Dea Ranch"><span class="testo-vai">Visit the site</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>Website for a riding centre and farm in Val della Torre: activities, Winter Camp, contacts, social links and real photos of the ranch. Designed for visitors coming from Instagram on their phone.</p>
           <p>Published with GitHub Pages. Contact requests and bookings will come in a later phase.</p>
@@ -374,7 +381,7 @@
       </details>
 
       <details class="proj sale">
-        <summary><span class="tessera logo"><img src="../loghi/itstracker.webp?v=2" width="160" height="160" alt="" loading="lazy"></span><div><h3>itstracker</h3><span class="tipo">Web app · PWA</span></div><a class="vai-top" href="https://itsurri.github.io/itstracker/" target="_blank" rel="noopener" aria-label="Visit the site: itstracker"><span class="testo-vai">Visit the site</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
+        <summary><img class="anteprima" src="../anteprime/itstracker.webp" width="1100" height="688" alt="Screenshot of itstracker" loading="lazy"><span class="tessera logo"><img src="../loghi/itstracker.webp?v=2" width="160" height="160" alt="" loading="lazy"></span><div><h3>itstracker</h3><span class="tipo">Web app · PWA</span></div><a class="vai-top" href="https://itsurri.github.io/itstracker/" target="_blank" rel="noopener" aria-label="Visit the site: itstracker"><span class="testo-vai">Visit the site</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>TV show and film tracker you can install as an app: library with per-episode progress, upcoming episodes, stats and a yearly recap. Built together with a partner.</p>
           <p>With Google sign-in you get sync across devices, comments, public profiles, friends, chat and notifications. Data from TMDB.</p>
@@ -383,7 +390,7 @@
       </details>
 
       <details class="proj sale">
-        <summary><span class="tessera logo"><img src="../loghi/stars.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Stars &amp; Dungeons</h3><span class="tipo">Web app · PWA</span></div><a class="vai-top" href="https://nicologiacometto11.github.io/stars-and-dungeons/" target="_blank" rel="noopener" aria-label="Visit the site: Stars &amp; Dungeons"><span class="testo-vai">Visit the site</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
+        <summary><img class="anteprima" src="../anteprime/stars.webp" width="1100" height="688" alt="Screenshot of Stars &amp; Dungeons" loading="lazy"><span class="tessera logo"><img src="../loghi/stars.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Stars &amp; Dungeons</h3><span class="tipo">Web app · PWA</span></div><a class="vai-top" href="https://nicologiacometto11.github.io/stars-and-dungeons/" target="_blank" rel="noopener" aria-label="Visit the site: Stars &amp; Dungeons"><span class="testo-vai">Visit the site</span><span aria-hidden="true">↗</span></a><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>Companion app for a tabletop role-playing game.</p>
           <p>Each player has an account and a character sheet that lasts over time: stats calculated from the rules, shop, inventory, bestiary and crafting. The Game Master has a dedicated view with a shared, real-time game table.</p>
@@ -392,7 +399,7 @@
       </details>
 
       <details class="proj sale">
-        <summary><span class="tessera logo"><img src="../loghi/esami.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Countdown Esami</h3><span class="tipo">Web app · PWA</span></div><span class="piu" aria-hidden="true">+</span></summary>
+        <summary><img class="anteprima" src="../anteprime/esami.webp" width="1100" height="688" alt="Screenshot of Countdown Esami" loading="lazy"><span class="tessera logo"><img src="../loghi/esami.webp" width="160" height="160" alt="" loading="lazy"></span><div><h3>Countdown Esami</h3><span class="tipo">Web app · PWA</span></div><span class="piu" aria-hidden="true">+</span></summary>
         <div class="corpo">
           <p>App for a group of university friends: everyone adds their own exams and the whole group sees who has what, when, and how many days are left.</p>
           <p>It has a study timer, a grade record with credits and average, a leaderboard, bets on grades and phone notifications. Quizzes, flashcards and mind maps are made from your own notes with Claude or ChatGPT. Data updates in real time, the app opens offline too, and automated tests run before every release.</p>

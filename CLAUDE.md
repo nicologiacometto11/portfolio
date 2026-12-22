@@ -14,7 +14,7 @@ Sito statico: un solo file `index.html` con HTML e CSS dentro, nessuna build, ne
 python3 -m http.server 8000   # poi http://localhost:8000
 ```
 
-Hosting: GitHub Pages (repo pubblico), pubblicato dal workflow `.github/workflows/deploy.yml` a ogni push su `main`. URL: `https://nicologiacometto11.github.io/portfolio/`. Il workflow pubblica solo `index.html`, le cartelle `en/`, `fonts/` e `loghi/`, `favicon.png`, `apple-touch-icon.png`, `og-image.png`, `foto.webp`, `logo-ng.webp` (la cartella `varianti/` NON va online): ogni file nuovo (immagini, CSS) va copiato anche nello step "Prepara la cartella da pubblicare".
+Hosting: GitHub Pages (repo pubblico), pubblicato dal workflow `.github/workflows/deploy.yml` a ogni push su `main`. URL: `https://nicologiacometto11.github.io/portfolio/`. Il workflow pubblica solo `index.html`, le cartelle `en/`, `fonts/`, `loghi/` e `anteprime/`, `favicon.png`, `apple-touch-icon.png`, `og-image.png`, `foto.webp`, `logo-ng.webp` (la cartella `varianti/` NON va online): ogni file nuovo (immagini, CSS) va copiato anche nello step "Prepara la cartella da pubblicare".
 
 ## Lingue
 
@@ -27,6 +27,8 @@ Barra in alto fissa (logo NG di Nicolò in `logo-ng.webp`, su riquadro bianco, l
 Titoli delle sezioni: solo il nome della sezione, in grande, con il colore d'accento (classe `colorato`), senza punto finale e senza etichetta piccola sopra.
 
 Loghi dei progetti in `loghi/` (webp 160 px): Equipe Sport è la scritta del sito su nero (l'emblema quadrato online è solo 32 px), gli altri vengono dalle cartelle dei progetti.
+
+Anteprime dei progetti in `anteprime/` (webp 1100x688), sempre visibili sopra la riga della card. Quelle di Equipe Sport e La Dea Ranch hanno le decorazioni di Natale: da rifare a gennaio 2027. Psychart è senza bottone "Visita il sito" su richiesta di Nicolò.
 
 ## Design
 
@@ -69,7 +71,6 @@ Tennis Manager e Stream Utility sono stati tolti dal sito.
 
 ## Proposte non ancora fatte
 
-- Screenshot dentro le card dei progetti (quando si aprono).
 - Foto più grande e meno da documento per l'hero (quella del CV è 250 px).
 - Cache: quando si cambia un'immagine aggiungere `?v=N` al suo indirizzo nella pagina (GitHub Pages fa tenere i file in cache 10 minuti).
 

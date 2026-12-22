@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html favicon.png apple-touch-icon.png og-image.png foto.webp logo-ng.webp _site/
-          cp -r en fonts loghi _site/
+          cp -r en fonts loghi anteprime _site/
 
       - uses: actions/configure-pages@v6
 
