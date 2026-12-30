@@ -8,13 +8,13 @@ Seconda versione, tema "Oro e nero" (dicembre 2026), pagina singola in italiano 
 
 ## Stack e comandi
 
-Sito statico: un solo file `index.html` con HTML e CSS dentro, nessuna build, nessuna dipendenza. JavaScript solo in fondo alla pagina, poche righe: comparsa degli elementi allo scorrimento (classe `.sale`), chiusura del menu da telefono (`details.menu`), link interni che scorrono senza aggiungere `#sezione` all'indirizzo e ritorno in cima quando si ricarica. Senza JavaScript tutto resta visibile e usabile. Font in locale nella cartella `fonts/` (Bricolage Grotesque, Source Sans 3, JetBrains Mono, solo subset latin, woff2), niente richieste a Google.
+Sito statico: `index.html` con HTML e CSS dentro, più `nastro.css` e `nastro.js` per la sezione progetti, nessuna build, nessuna dipendenza. Il resto del JavaScript è in fondo alla pagina, poche righe: comparsa degli elementi allo scorrimento (classe `.sale`), chiusura del menu da telefono (`details.menu`), link interni che scorrono senza aggiungere `#sezione` all'indirizzo e ritorno in cima quando si ricarica. Senza JavaScript tutto resta visibile e usabile. Font in locale nella cartella `fonts/` (Bricolage Grotesque, Source Sans 3, JetBrains Mono, solo subset latin, woff2), niente richieste a Google.
 
 ```
 python3 -m http.server 8000   # poi http://localhost:8000
 ```
 
-Hosting: GitHub Pages (repo pubblico), pubblicato dal workflow `.github/workflows/deploy.yml` a ogni push su `main`. URL: `https://nicologiacometto11.github.io/portfolio/`. Il workflow pubblica solo `index.html`, le cartelle `en/`, `fonts/`, `loghi/` e `anteprime/`, `favicon.png`, `apple-touch-icon.png`, `og-image.png`, `foto.webp`, `logo-ng.webp` (la cartella `varianti/` NON va online): ogni file nuovo (immagini, CSS) va copiato anche nello step "Prepara la cartella da pubblicare".
+Hosting: GitHub Pages (repo pubblico), pubblicato dal workflow `.github/workflows/deploy.yml` a ogni push su `main`. URL: `https://nicologiacometto11.github.io/portfolio/`. Il workflow pubblica solo `index.html`, `nastro.css`, `nastro.js`, le cartelle `en/`, `fonts/`, `loghi/` e `anteprime/`, `favicon.png`, `apple-touch-icon.png`, `og-image.png`, `foto.webp`, `logo-ng.webp` (la cartella `varianti/` NON va online): ogni file nuovo (immagini, CSS) va copiato anche nello step "Prepara la cartella da pubblicare".
 
 ## Lingue
 
@@ -25,6 +25,8 @@ Versione inglese in `en/index.html`, stessa struttura e stesso CSS (copiato). Og
 Barra in alto fissa (logo NG di Nicolò in `logo-ng.webp`, su riquadro bianco, link alle sezioni, selettore IT/EN, bottone Contattami, menu a tendina da telefono), hero su due colonne (ruolo, nome, frase, bottoni; foto a destra), fascia con le icone dei contatti (WhatsApp, Telefono, Gmail, GitHub, LinkedIn), poi le sezioni `#chi-sono` (con tre numeri), `#servizi` (card bianche con icone colorate), `#lavori` (card dei progetti con logo che si aprono con `<details>`), `#percorso` (studio e formazione a linea del tempo + strumenti a pillole) e `#contatti` (stesse icone della fascia, in un riquadro). Nessun footer.
 
 Titoli delle sezioni: solo il nome della sezione, in grande, con il colore d'accento (classe `colorato`), senza punto finale e senza etichetta piccola sopra.
+
+Nastro dei progetti (`nastro.css` e `nastro.js`, condivisi dalle due lingue, senza librerie): scorrendo `#lavori` gli screenshot passano su una curva 3D fatta con fette `matrix3d` e atterrano nelle card. 4 colonne da 1000px, 3 a mezza finestra, 2 da telefono; i dettagli si aprono in un `<dialog>`. Senza JavaScript, con animazioni ridotte, telefono in orizzontale o schermi molto bassi restano le card normali con `<details>`. Se si cambia il numero di progetti rivedere `--col` e `--righe`; dopo ogni modifica alzare `?v=N` in entrambe le pagine. `varianti/smeraldo.html` non ha il nastro.
 
 Loghi dei progetti in `loghi/` (webp 160 px): Equipe Sport è la scritta del sito su nero (l'emblema quadrato online è solo 32 px), gli altri vengono dalle cartelle dei progetti.
 

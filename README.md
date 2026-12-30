@@ -2,7 +2,7 @@
 
 Sito portfolio personale di Nicolò Silvio Giacometto, sviluppatore freelance a Torino.
 
-Pagina statica, un solo file: `index.html` con HTML e CSS dentro (più poche righe di JavaScript per le comparse allo scorrimento), nessuna dipendenza da installare. I font sono in locale nella cartella `fonts/`, nessuna richiesta a servizi esterni.
+Pagina statica: `index.html` con HTML e CSS dentro, più `nastro.css` e `nastro.js` per l'animazione dei progetti (un nastro 3D di screenshot che diventa la griglia delle card), nessuna dipendenza da installare. I font sono in locale nella cartella `fonts/`, nessuna richiesta a servizi esterni.
 
 ## Provarlo in locale
 
@@ -18,7 +18,7 @@ e vai su http://localhost:8000.
 
 Il sito è su GitHub Pages: https://nicologiacometto11.github.io/portfolio/
 
-Il workflow `.github/workflows/deploy.yml` lo pubblica a ogni push su `main`, oppure a mano da Actions → "Run workflow". Non c'è build: vengono pubblicati solo `index.html`, `en/`, `fonts/`, `loghi/`, `favicon.png`, `apple-touch-icon.png`, `og-image.png`, `foto.webp` e `logo-ng.webp`. La cartella `varianti/` resta solo nel repo. Un file nuovo va aggiunto anche allo step "Prepara la cartella da pubblicare" del workflow.
+Il workflow `.github/workflows/deploy.yml` lo pubblica a ogni push su `main`, oppure a mano da Actions → "Run workflow". Non c'è build: vengono pubblicati solo `index.html`, `nastro.css`, `nastro.js`, `en/`, `fonts/`, `loghi/`, `anteprime/`, `favicon.png`, `apple-touch-icon.png`, `og-image.png`, `foto.webp` e `logo-ng.webp`. La cartella `varianti/` resta solo nel repo. Un file nuovo va aggiunto anche allo step "Prepara la cartella da pubblicare" del workflow.
 
 Impostazione da fare una volta sola: Settings → Pages → Source = GitHub Actions.
 

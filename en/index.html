@@ -260,6 +260,7 @@
     if (e.key === 'Escape') document.querySelectorAll('.menu[open]').forEach(function (m) { m.removeAttribute('open'); });
   });
 </script>
+<link rel="stylesheet" href="../nastro.css?v=1">
 </head>
 <body>
 
@@ -337,9 +338,14 @@
     </div>
   </section>
 
+</div>
+
+<!-- Progetti: fuori dal contenitore, il nastro (nastro.css e nastro.js) usa tutto lo schermo -->
   <section class="sez" id="lavori">
-    <div class="sale testa-lavori">
-      <h2>Projects</h2>
+   <div class="scena">
+    <div class="strato" aria-hidden="true"><div class="gigante uno">My</div><div class="gigante due-riga">projects</div></div>
+    <div class="testa-lavori">
+      <h2>My projects</h2>
       <p class="intro">Tap a project to see the details.</p>
     </div>
     <div class="progetti" style="margin-top:32px">
@@ -408,7 +414,11 @@
       </details>
 
     </div>
+    <button class="salta" type="button">Skip to the projects ↓</button>
+   </div>
   </section>
+
+<div class="wrap">
 
   <section class="sez due" id="percorso" style="align-items:start">
     <div class="sale">
@@ -474,5 +484,6 @@
     window.scrollTo(0, 0);
   }
 </script>
+<script src="../nastro.js?v=1"></script>
 </body>
 </html>

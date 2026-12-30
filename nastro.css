@@ -1,0 +1,112 @@
+/* Nastro dei progetti: gli screenshot dei progetti passano su una curva 3D e diventano le card.
+   Vale solo con la classe .nastro-attivo, messa da nastro.js. Senza JavaScript, con le animazioni
+   ridotte o con il telefono in orizzontale restano le card normali. */
+.scena { display: contents; }
+.strato, .salta { display: none; }
+html:not(.nastro-attivo) #lavori { width: min(1120px, 100% - 32px); margin-inline: auto; }
+
+.nastro-attivo #lavori { padding: 0; height: 350vh; scroll-margin-top: -80px; }
+.nastro-attivo .scena {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  position: sticky; top: 0; height: 100vh; height: 100svh; padding: 69px 0 0; overflow: clip;
+}
+/* larghezza di una card: tutte le righe devono stare nello schermo (immagini 16:10) */
+.nastro-attivo {
+  --col: 4; --righe: 2; --info: 112px; --spazio: 18px; --margini: 66px; --testata: 103px;
+  --lar: min(calc((100vw - var(--margini) - (var(--col) - 1) * var(--spazio)) / var(--col)), 400px,
+             calc((100svh - 69px - var(--testata) - (var(--righe) - 1) * var(--spazio) - var(--righe) * var(--info)) / var(--righe) * 1.6));
+}
+
+.nastro-attivo .strato { display: block; position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; z-index: 2; }
+.fetta { position: absolute; left: 50%; top: 50%; height: 300px; transform-origin: 0 0; background-size: 480px 300px; will-change: transform; visibility: hidden; }
+.gigante {
+  position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; will-change: transform;
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(80px, 13vw, 220px); line-height: .9; letter-spacing: -.045em; color: var(--giallo);
+}
+.gigante.uno { bottom: 50%; } .gigante.due-riga { top: 50%; }
+
+.nastro-attivo .testa-lavori { max-width: none; text-align: center; opacity: 0; transition: opacity .4s; }
+.nastro-attivo .testa-lavori h2 { margin: 0; font-size: clamp(1.9rem, 5svh, 3rem); }
+.nastro-attivo .testa-lavori .intro { display: none; }
+.nastro-attivo .arrivati .testa-lavori { opacity: 1; }
+
+.nastro-attivo .progetti { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spazio); margin: 0 !important; width: calc(var(--col) * var(--lar) + (var(--col) - 1) * var(--spazio) + 1px); }
+.nastro-attivo details.proj:last-child:nth-child(odd) { width: var(--lar); }
+.nastro-attivo details.proj {
+  width: var(--lar); border-radius: 18px; box-shadow: none; visibility: hidden;
+  clip-path: inset(0 0 var(--info) 0 round 18px); transition: clip-path .5s cubic-bezier(.2,.7,.2,1), transform .25s;
+}
+.nastro-attivo details.proj.arrivata { visibility: visible; clip-path: inset(0 0 0 0 round 18px); }
+.nastro-attivo details.proj summary { height: calc(var(--lar) * .625 + var(--info)); padding: 0 12px 12px; gap: 0 10px; align-content: space-between; }
+.nastro-attivo .anteprima { width: var(--lar); height: calc(var(--lar) * .625); margin: 0 -12px; border: 0; }
+.nastro-attivo details.proj summary .tessera { width: 38px; height: 38px; border-radius: 11px; }
+.nastro-attivo details.proj summary > div { flex: 1 1 calc(100% - 60px); line-height: 1.15; }
+.nastro-attivo details.proj summary h3 { font-size: clamp(.9rem, calc(var(--lar) * .064), 1.15rem); white-space: nowrap; }
+.nastro-attivo details.proj summary .tipo { font-size: .64rem; }
+.nastro-attivo .vai-top { flex: 1 1 0; justify-content: center; height: 34px; padding: 0 8px; font-size: .84rem; }
+.nastro-attivo details.proj summary .piu { flex: 1 1 0; width: auto; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1rem; }
+.nastro-attivo details.proj summary .piu::before { content: "Dettagli"; font-size: .84rem; font-weight: 600; }
+.nastro-attivo:lang(en) details.proj summary .piu::before { content: "Details"; }
+.nastro-attivo details.proj summary:hover .piu { background: #EEEEF3; }
+
+.nastro-attivo .salta {
+  display: block; position: absolute; z-index: 3; bottom: 26px; left: 50%; transform: translateX(-50%);
+  font: 500 .78rem var(--font-mono); letter-spacing: .06em; color: var(--tenue); background: rgba(10,10,10,.6); white-space: nowrap;
+  border: 1px solid var(--riga); border-radius: 999px; padding: 9px 18px; cursor: pointer; transition: opacity .3s, color .2s;
+}
+.nastro-attivo .salta:hover { color: var(--bianco); }
+.nastro-attivo .arrivati .salta { opacity: 0; visibility: hidden; }
+
+/* Scheda con i dettagli, aperta da "Dettagli" */
+.scheda { margin: auto; width: min(1120px, 100vw - 48px); max-height: calc(100svh - 48px); border: 0; border-radius: 24px; background: var(--card); color: var(--card-testo); overflow: auto; box-shadow: 0 40px 100px rgba(0,0,0,.7); }
+.scheda::backdrop { background: rgba(5,5,5,.75); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.scheda[open] { animation: su .3s cubic-bezier(.2,.7,.2,1); }
+@keyframes su { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+.scheda .dentro { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; }
+.scheda .dentro > img { display: block; width: calc(100% - 22px); height: auto; margin-left: 22px; border-radius: 14px; box-shadow: 0 12px 30px -12px rgba(0,0,0,.45); }
+.scheda .testo-scheda { padding: 34px 34px 30px; }
+.scheda h3 { font-size: 1.9rem; }
+.scheda .tipo { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--card-tenue); }
+.scheda .corpo { padding: 0; margin: 14px 0 20px; color: var(--card-tenue); font-size: 1rem; }
+.scheda .corpo p + p { margin-top: 10px; }
+.scheda .vai-top { display: inline-flex; padding: 11px 20px; font-size: 1rem; }
+.scheda .chiudi { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #D9DAE2; background: #fff; color: var(--card-testo); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.scheda .chiudi:hover { background: var(--giallo); }
+
+/* Mezza finestra e telefono: card compatte (nome e freccia al sito), si toccano per i dettagli */
+@media (max-width: 999px) {
+  .nastro-attivo { --col: 3; --righe: 3; --info: 48px; --spazio: 14px; --margini: 40px; --testata: 104px; }
+  .nastro-attivo details.proj { border-radius: 14px; clip-path: inset(0 0 var(--info) 0 round 14px); }
+  .nastro-attivo details.proj.arrivata { clip-path: inset(0 0 0 0 round 14px); }
+  .nastro-attivo details.proj summary { padding: 0 8px; gap: 0 7px; align-content: flex-start; }
+  .nastro-attivo .anteprima { margin: 0 -8px; }
+  .nastro-attivo details.proj summary > .tessera { width: 28px; height: 28px; border-radius: 8px; }
+  .nastro-attivo details.proj summary > .tessera.pad img { padding: 3px; }
+  .nastro-attivo details.proj summary > div { flex: 1 1 0; text-align: left; }
+  .nastro-attivo details.proj summary > :where(.tessera, div, .vai-top) { margin-top: calc((var(--info) - 30px) / 2); }
+  .nastro-attivo details.proj summary h3 { font-size: clamp(.66rem, calc(var(--lar) * .063), .95rem); letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; line-height: 30px; }
+  .nastro-attivo .testa-lavori .intro { display: block; margin-top: 4px; font-size: .92rem; line-height: 1.3; }
+  .nastro-attivo details.proj summary .tipo, .nastro-attivo details.proj summary .piu, .nastro-attivo .proj .testo-vai { display: none; }
+  .nastro-attivo .proj .vai-top { flex: none; width: 30px; height: 30px; padding: 0; }
+  .gigante { font-size: clamp(72px, 21vw, 150px); }
+  .scheda .dentro { grid-template-columns: minmax(0, 1fr); }
+  .scheda .dentro > img { width: calc(100% - 28px); margin: 14px 14px 0; }
+  .scheda .testo-scheda { padding: 20px 20px 24px; }
+  .scheda h3 { font-size: 1.6rem; }
+  .scheda .chiudi { display: block; position: sticky; top: 10px; z-index: 1; margin: 10px 10px -54px auto; width: 44px; height: 44px; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+}
+@media (max-width: 599px) {
+  .nastro-attivo { --col: 2; --righe: 4; --info: 30px; --spazio: 10px; --margini: 28px; --testata: 84px; }
+  .nastro-attivo .scena { gap: 10px; }
+  .nastro-attivo details.proj summary > .tessera { display: none; }
+  .nastro-attivo .testa-lavori h2 { font-size: 1.5rem; }
+  .nastro-attivo details.proj summary { position: relative; }
+  .nastro-attivo details.proj summary > div { margin-top: 0; }
+  .nastro-attivo details.proj summary h3 { font-size: clamp(.64rem, calc(var(--lar) * .088), .95rem); }
+  /* la freccia al sito sta sull'immagine, così il nome ha tutta la riga */
+  .nastro-attivo details.proj summary > .vai-top { position: absolute; right: 6px; top: 6px; width: 34px; height: 34px; margin: 0; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+}
+/* finestre basse: via il logo piccolo, il nome ha più spazio */
+@media (min-width: 600px) and (max-width: 999px) and (max-height: 760px) {
+  .nastro-attivo details.proj summary > .tessera { display: none; }
+}
