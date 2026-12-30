@@ -56,7 +56,7 @@ Descritti guardando le cartelle in `~/Sviluppo` (3 novembre 2026):
 
 - Equipe Sport: redesign Shopify di Grugliasco (tema con sezioni Liquid su misura, app con Shopify Function di sconto) (in corso)
 - Slotto: SaaS multi-tenant di prenotazioni per piccole attività (Next.js, TypeScript, Supabase, Drizzle, PWA), `slotto.eu`, cartella `~/Sviluppo/slotto`
-- Puccio Collodoro: sito di uno studio di architetti di Palermo e Gela riprogettato da zero, concept (non è il sito ufficiale), HTML/CSS/JS senza framework, `nicologiacometto11.github.io/pucciocollodoro-concept`
+- Puccio Collodoro: sito di uno studio di architetti di Palermo e Gela riprogettato da zero, presentato come nuovo sito ufficiale su indicazione di Nicolò (lo mantiene online e lo aggiorna a ogni progetto), HTML/CSS/JS senza framework, `nicologiacometto11.github.io/pucciocollodoro-concept`
 - Psychart (tolto per ora, vedi `da-parte/psychart/`): app Flutter + FastAPI + PostgreSQL per psicologi e medici, cifratura E2EE, `psychart.it`, gratis, fatta da solo
 - La Dea Ranch: sito vetrina React/Vite su GitHub Pages, centro ippico di Val della Torre (in corso)
 - itstracker: tracker serie TV e film, PWA con Firebase e TMDB (fatto con un socio, repo sotto l'org `itsurri`), `itsurri.github.io/itstracker`
