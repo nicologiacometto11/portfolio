@@ -28,7 +28,7 @@ Titoli delle sezioni: solo il nome della sezione, in grande, con il colore d'acc
 
 Loghi dei progetti in `loghi/` (webp 160 px): Equipe Sport è la scritta del sito su nero (l'emblema quadrato online è solo 32 px), gli altri vengono dalle cartelle dei progetti.
 
-Anteprime dei progetti in `anteprime/` (webp 1100x688), sempre visibili sopra la riga della card. Quelle di Equipe Sport e La Dea Ranch hanno le decorazioni di Natale: da rifare a gennaio 2027. Psychart è senza bottone "Visita il sito" su richiesta di Nicolò.
+Anteprime dei progetti in `anteprime/` (webp 1100x688), sempre visibili sopra la riga della card. Quelle di Equipe Sport e La Dea Ranch hanno le decorazioni di Natale: da rifare a gennaio 2027. Psychart è stato tolto dal sito per ora (dicembre 2026) ma va tenuto: card nelle due lingue, logo e anteprima sono in `da-parte/psychart/`, che NON va online. Per rimetterlo: immagini di nuovo in `loghi/` e `anteprime/` come `psychart.webp`, card incollata dopo Slotto.
 
 ## Design
 
@@ -50,11 +50,14 @@ La sezione `#percorso` viene dal CV (`~/Desktop/CV_Nicolo_Silvio_Giacometto.pdf`
 
 ## Progetti mostrati
 
+Ordine scelto da Nicolò: Slotto, Puccio Collodoro, Equipe Sport, La Dea Ranch, itstracker, Countdown Esami, Stars & Dungeons.
+
 Descritti guardando le cartelle in `~/Sviluppo` (3 novembre 2026):
 
 - Equipe Sport: redesign Shopify di Grugliasco (tema con sezioni Liquid su misura, app con Shopify Function di sconto) (in corso)
 - Slotto: SaaS multi-tenant di prenotazioni per piccole attività (Next.js, TypeScript, Supabase, Drizzle, PWA), `slotto.eu`, cartella `~/Sviluppo/slotto`
-- Psychart: app Flutter + FastAPI + PostgreSQL per psicologi e medici, cifratura E2EE, `psychart.it`, gratis, fatta da solo
+- Puccio Collodoro: sito di uno studio di architetti di Palermo e Gela riprogettato da zero, concept (non è il sito ufficiale), HTML/CSS/JS senza framework, `nicologiacometto11.github.io/pucciocollodoro-concept`
+- Psychart (tolto per ora, vedi `da-parte/psychart/`): app Flutter + FastAPI + PostgreSQL per psicologi e medici, cifratura E2EE, `psychart.it`, gratis, fatta da solo
 - La Dea Ranch: sito vetrina React/Vite su GitHub Pages, centro ippico di Val della Torre (in corso)
 - itstracker: tracker serie TV e film, PWA con Firebase e TMDB (fatto con un socio, repo sotto l'org `itsurri`), `itsurri.github.io/itstracker`
 - Stars & Dungeons: companion web per un GDR, React/Vite/Supabase
